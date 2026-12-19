@@ -203,6 +203,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
   a,button,summary,[role=button],input[type=submit],.btn,.ex,.cmp-bar button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2258%22%20height%3D%2258%22%20viewBox%3D%220%200%2058%2058%22%3E%3Cg%20transform%3D%22translate%2829.0%2029.0%29%20rotate%28-22%29%22%3E%3Cpath%20d%3D%22M0%20-27C0%20-2.97%201.00%200%209.1%200C1.00%200%200%201.36%200%2012.4C0%201.36%20-1.00%200%20-9.1%200C-1.00%200%200%20-2.97%200%20-27Z%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M0%20-27C0%20-2.97%201.00%200%209.1%200C1.00%200%200%201.36%200%2012.4C0%201.36%20-1.00%200%20-9.1%200C-1.00%200%200%20-2.97%200%20-27Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 19 4, pointer}
   input[type=text],input[type=number],input[type=date],textarea,select{cursor:text}
 }
+canvas[data-plate="levelup"],canvas[data-plate="av"]{opacity:.5;transition:opacity .5s cubic-bezier(.2,.6,.2,1)}
+.ex:hover canvas[data-plate="levelup"],.ex:hover canvas[data-plate="av"],
+.ex:focus-within canvas[data-plate="levelup"],.ex:focus-within canvas[data-plate="av"]{opacity:1}
+@media (prefers-reduced-motion:reduce){canvas[data-plate="levelup"],canvas[data-plate="av"]{transition:none}}
 </style>
 </head>
 <body>
@@ -599,41 +603,6 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     card.addEventListener('focusout', function(){ go(0); });
   }
 
-  var openState = {};        /* per-plate reveal, 0..1 */
-  function drawPlate(cv){
-    var k = cv.getAttribute('data-plate');
-    if (!paint[k]) return;
-    var g = fit(cv);
-    if (g.w < 3 || g.h < 3) return;
-    paint[k](g.x, g.w, g.h, openState[k] || 0);
-    dither(g.x, g.w, g.h);
-  }
-  function drawAll(){ document.querySelectorAll('canvas[data-plate]').forEach(drawPlate); }
-
-  /* hover reveal: the capsule opens */
-  function wireReveal(key){
-    var cv = document.querySelector('canvas[data-plate="' + key + '"]');
-    if (!cv) return;
-    var card = cv.closest('.ex');
-    if (!card) return;
-    var target = 0, cur = 0, anim = 0;
-    function step(){
-      var d = target - cur;
-      if (Math.abs(d) < 0.012){ cur = target; anim = 0; }
-      else { cur += d * 0.16; anim = requestAnimationFrame(step); }
-      openState[key] = cur;
-      drawPlate(cv);
-    }
-    function go(v){
-      target = reduce ? v : v;
-      if (reduce){ cur = v; openState[key] = v; drawPlate(cv); return; }
-      if (!anim) anim = requestAnimationFrame(step);
-    }
-    card.addEventListener('pointerenter', function(){ go(1); });
-    card.addEventListener('pointerleave', function(){ go(0); });
-    card.addEventListener('focusin', function(){ go(1); });
-    card.addEventListener('focusout', function(){ go(0); });
-  }
 
 
   function observePlates(){
