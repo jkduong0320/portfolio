@@ -269,6 +269,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
   a,button,summary,[role=button],input[type=submit],.btn,.ex,.cmp-bar button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2258%22%20height%3D%2258%22%20viewBox%3D%220%200%2058%2058%22%3E%3Cg%20transform%3D%22translate%2829.0%2029.0%29%20rotate%28-22%29%22%3E%3Cpath%20d%3D%22M0%20-27C0%20-2.97%201.00%200%209.1%200C1.00%200%200%201.36%200%2012.4C0%201.36%20-1.00%200%20-9.1%200C-1.00%200%200%20-2.97%200%20-27Z%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M0%20-27C0%20-2.97%201.00%200%209.1%200C1.00%200%200%201.36%200%2012.4C0%201.36%20-1.00%200%20-9.1%200C-1.00%200%200%20-2.97%200%20-27Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 19 4, pointer}
   input[type=text],input[type=number],input[type=date],textarea,select{cursor:text}
 }
+.samp{margin-top:14px;color:var(--dim);font-size:13px;line-height:1.65;max-width:72ch}
 </style>
 </head>
 <body>
@@ -309,6 +310,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
       <div class="qs rv d2">
         <div><span class="m">HMW</span>How might I design a social platform that promotes real-world connection rather than digital engagement?</div>
       </div>
+      <p class="samp rv d2">Loneliness is where I started, but it is not what the survey measured. What came back was narrower and more actionable: 85% named busy schedules and 70% named the difficulty of coordinating plans. The product follows that second problem, turning the intent to see someone into an actual plan. Whether that moves the first one is a bigger claim than this project can make.</p>
     </div>
   </section>
 
@@ -327,6 +329,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
         <span class="chip m">Literature review</span><span class="chip m">Competitive analysis</span>
         <span class="chip m">20-response survey</span><span class="chip m">Journey mapping</span>
       </div>
+      <p class="samp rv">Sample: 20 survey respondents and 9 co-design workshop participants, all Gen Z, recruited from my own campus network, so they skew toward people who already have a friend group nearby. Usability testing with 4 from the same group.</p>
 
       <div class="scene rv d1"><canvas data-scene="pairs"></canvas><span class="plate-tag">ranked &rarr; paired</span></div>
       <div class="scene-cap m rv d2"><span>Leaderboard</span><span><b>75% preferred cooperative over competitive</b></span><span>Friend pairs</span></div>
@@ -368,7 +371,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
         <div class="rv"><div class="n m">01 &nbsp;&middot;&nbsp; XP is private between two friends</div>
           <p>Each friendship carries its own XP total, visible only to those two people. This came straight out of the workshop and survey, where people were openly worried about public comparison and friendships turning competitive.</p></div>
         <div class="rv d1"><div class="n m">02 &nbsp;&middot;&nbsp; Missions are tiered by time and effort</div>
-          <p>Daily missions are low-commitment at 10 XP, like a short walk. Weekly take real coordination at 25 XP, like cooking a meal together. Monthly are higher-stakes at 100 XP, like a group hike. The workshop added color-coded tier accents and a Custom tier, capped at three a week so it could not be farmed.</p></div>
+          <p>Daily missions are low-commitment at 10 XP, like a short walk. Weekly take real coordination at 25 XP, like cooking a meal together. Monthly are higher-stakes at 100 XP, like a group hike. The workshop added color-coded tier accents and a Custom tier, capped at three a week so it could not be farmed. The 10, 25 and 100 split came from tuning until the progression felt worth the effort, not from research. The tiers are evidence&#8209;backed; the specific numbers are a judgement call.</p></div>
         <div class="rv d2"><div class="n m">03 &nbsp;&middot;&nbsp; Mission posts are collaborative</div>
           <p>Every collaborator has to upload their own image before the post can be submitted. The submit bar reads &ldquo;Waiting for Friends to Add Photos&rdquo; until everyone has contributed, then flips to &ldquo;Mission Complete!&rdquo; The mission is not logged until everyone who was actually there has taken part. Revisiting this, the requirement that everyone contributes is the part worth keeping; requiring a photo from each of them is not. Someone without their phone, or who does not want their picture stored, cannot close out a mission they were actually present for. I would keep the shared contribution and let the form of it vary.</p></div>
         <div class="rv d3"><div class="n m">04 &nbsp;&middot;&nbsp; Friend cards show a relationship tier, not a follow count</div>
@@ -441,8 +444,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
     <div>
       <div class="out">
         <div class="rv"><span class="n m">01</span><p>A gamified social app with a tiered mission system, a cooperative post flow, and metrics kept private between friend pairs.</p></div>
-        <div class="rv d1"><span class="n m">02</span><p>Validated across a 20-response survey, a 9-participant co-design workshop, and usability testing with 4.</p></div>
-        <div class="rv d2"><span class="n m">03</span><p>Shipped as a working full-stack proof of concept, not a prototype video.</p></div>
+        <div class="rv d1"><span class="n m">02</span><p>Usability testing with 4 confirmed people could complete the core flows unaided. That is an interface result, not proof the product changes behaviour.</p></div>
+        <div class="rv d2"><span class="n m">03</span><p>Shipped as a working full-stack proof of concept, not a prototype video. Still unvalidated: whether missions actually reduce the coordination friction the survey found, and whether anyone keeps using it past the novelty.</p></div>
       </div>
       <p class="body rv d3">This started as a question about loneliness and social media and ended as a cooperative social RPG built around friendship. The quality of the solution depended entirely on how well I understood the problem first. If I kept going, the priority would be the planning side of the flow, then motion and micro-interactions, then the stack itself.</p>
       <div class="outlinks rv">
