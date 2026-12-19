@@ -279,6 +279,9 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
   a,button,summary,[role=button],input[type=submit],.btn,.ex,.cmp-bar button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2226%22%20height%3D%2226%22%20viewBox%3D%220%200%2026%2026%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M13%201.5v8M13%2016.5v8M1.5%2013h8M16.5%2013h8%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.2%22%3E%3Cpath%20d%3D%22M13%201.5v8M13%2016.5v8M1.5%2013h8M16.5%2013h8%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%221.8%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E") 13 13, pointer}
   input[type=text],input[type=number],input[type=date],textarea,select{cursor:text}
 }
+.ethics{border:1px solid var(--line2);padding:clamp(18px,2.2vw,26px);margin-top:28px}
+.ethics p{margin-top:12px;max-width:68ch}
+.ethics p:first-of-type{margin-top:0}
 </style>
 </head>
 <body>
@@ -303,7 +306,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
     <p class="standfirst rv d2">A speculative research project with Johns Hopkins APL on how pedestrians, cyclists and riders might share a college campus with autonomous vehicles in 2040.</p>
     <div class="spec rv d3">
       <div><div class="spec-k m">Sponsor</div><div class="spec-v">Johns Hopkins<br>Applied Physics Lab</div></div>
-      <div><div class="spec-k m">Role</div><div class="spec-v">UX researcher<br>Championed vehicle design and design fiction</div></div>
+      <div><div class="spec-k m">Role</div><div class="spec-v">UX researcher<br>Vehicle concept and renders, design fiction scenarios, SME interviews and synthesis</div></div>
       <div><div class="spec-k m">Team</div><div class="spec-v">9 people</div></div>
       <div><div class="spec-k m">Timeline</div><div class="spec-v">16 weeks<br>Jan&ndash;May 2025</div></div>
     </div>
@@ -403,6 +406,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
         <div class="pm-r"><div class="pm-k m">Vehicle-level</div><div class="pm-c"><ul><li><span class="dash"></span>Local AV testing requirement: set miles driven and simulation miles on campus before deployment</li><li><span class="dash"></span>Emergency contact with campus authorities built in</li></ul></div><div class="pm-c"><ul><li><span class="dash"></span>Visual and audio cues for vulnerable road user safety, such as crosswalk lights</li><li><span class="dash"></span>Require sensor fusion and weather handling upgrades, for example LiDAR</li></ul></div><div class="pm-c"><ul><li><span class="dash"></span>Nationwide AV standardization across campuses</li><li><span class="dash"></span>Real-time inter-AV communication networks for collision prevention</li></ul></div></div>
         <div class="pm-r"><div class="pm-k m">Infrastructure</div><div class="pm-c"><ul><li><span class="dash"></span>Designated AV stops and charging zones converted from parking lots</li><li><span class="dash"></span>Restrict AVs from certain roads during events, with geofencing and signage</li></ul></div><div class="pm-c"><ul><li><span class="dash"></span>Campus-wide AV-only lanes and traffic control integrated with campus signals</li><li><span class="dash"></span>Connections with public transport systems, such as AV shuttles</li></ul></div><div class="pm-c"><ul><li><span class="dash"></span>Underground AV hubs and solar-powered charging networks</li><li><span class="dash"></span>Campus integration into an urban AV grid with policy-controlled information exchange</li></ul></div></div>
         <div class="pm-r"><div class="pm-k m">Legal</div><div class="pm-c"><ul><li><span class="dash"></span>Liability protocol for AV and human accidents, manufacturer unless manual override</li><li><span class="dash"></span>Require AVs to submit crash data automatically to authorities</li></ul></div><div class="pm-c"><ul><li><span class="dash"></span>Formal certification system for AVs on campuses</li><li><span class="dash"></span>Mandated and monitored AV testing in pedestrian-dense environments</li></ul></div><div class="pm-c"><ul><li><span class="dash"></span>National AV education requirement for new drivers interacting with AVs</li><li><span class="dash"></span>Federal-to-local policy pipeline ensuring consistent AV laws per state</li></ul></div></div>
+      </div>
+      <div class="ethics rv d1">
+        <div class="k m">What this roadmap asks for</div>
+        <p>Several of these recommendations buy safety with surveillance. Ride monitoring, health sensing and identity&#8209;linked profiles all make the system more accountable and make the rider more legible to whoever runs it. We wrote them as a campus operator would want them, and that is the limitation: nobody in the room was arguing for the rider who does not want to be recorded on the way to class.</p>
+        <p>If I took this further, the question I would put to the sponsor is which of these need to identify a person at all. Liability determination needs an event record, not a named rider. Accessibility needs a stated preference, not a stored medical profile. Separating those two would keep most of the safety case and drop most of the exposure.</p>
       </div>
     </div>
   </section>
