@@ -173,7 +173,8 @@ figcaption{margin-top:9px;color:var(--dim)}
 .pg-notes .k{color:var(--red);margin-bottom:8px}
 .pg-notes p{margin:0;font-size:13.5px;line-height:1.55;color:var(--mute)}
 @media(min-width:760px){.pg-notes{grid-template-columns:repeat(3,1fr)}}
-.soon{border:1px dashed var(--line2);padding:clamp(20px,2.6vw,30px);margin-top:22px;color:var(--dim)}
+.pg-hero{margin-top:22px}
+.pg-cap{margin-top:14px;color:var(--dim);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 
 /* before / after */
 .ba{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:18px}
@@ -315,7 +316,28 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
       <span class="pg-meta m">Personal &nbsp;&middot;&nbsp; Built and running</span>
     </div>
     <p class="pg-lead">A chrome-on-black dashboard I built for myself. Core and bonus habits with streaks and a heatmap, mood, energy, sleep and water logging, weight against a goal, a budget with accounts and spending by category, a gratitude journal, and a tagged idea capture.</p>
-    <div class="soon m">Screens pending</div>
+    <div class="chips rv d1">
+      <span class="chip m">Built for one user</span><span class="chip m">Runs on live data</span>
+      <span class="chip m">Gmail parsing for spend</span><span class="chip m">Six views</span>
+    </div>
+
+    <figure class="rv d1 wipe pg-hero"><div class="shot"><i></i><i></i><i></i><i></i><img src="img/hub/today.png" alt="Today view: a completion ring at 75 percent beside streak, weight, spending and net worth figures, with core habits and their dot heatmaps on the left and a food, protein and water panel on the right" loading="lazy"></div>
+      <figcaption class="m">Today &nbsp;&middot;&nbsp; core habits carry the ring, bonus habits are credit not debt</figcaption></figure>
+
+    <div class="pg-duo">
+      <figure class="rv d1 wipe"><div class="shot"><i></i><i></i><i></i><i></i><img src="img/hub/weight.png" alt="Weight view: four months of weigh-ins as dots with a seven-day average line and a dashed goal line, above latest weight, thirty-day change and goal" loading="lazy"></div>
+        <figcaption class="m">Weight &nbsp;&middot;&nbsp; dots are weigh-ins, the line is the 7-day average</figcaption></figure>
+      <figure class="rv d2 wipe"><div class="shot"><i></i><i></i><i></i><i></i><img src="img/hub/money.png" alt="Money view: spent, income, saved, daily average and net worth, above per-category budget bars for rent, food, shopping, transport, fun and health" loading="lazy"></div>
+        <figcaption class="m">Money &nbsp;&middot;&nbsp; bank alert emails parsed into categorised spend</figcaption></figure>
+    </div>
+
+    <p class="pg-cap m">Screens shown with sample data.</p>
+
+    <div class="pg-notes rv d1">
+      <div><div class="k m">What I got wrong 01</div><p>I designed the first version for anyone tracking habits, so every decision got hedged. Configurable units, an onboarding flow, defaults to suit a stranger. Then I accepted the only user was me. Scoping to one real person beat designing for an average one, and the build got sharper the moment I stopped guessing.</p></div>
+      <div><div class="k m">What I got wrong 02</div><p>Everything counted toward the daily ring at first, so a day felt failed over a missed skincare routine. Splitting habits into core and bonus fixed it. Only core fills the ring; bonus is credit, not debt.</p></div>
+      <div><div class="k m">What I got wrong 03</div><p>Manual expense entry lasted about four days. Parsing the bank alert emails I already get is the only version I still use. If logging is a chore, the data stops, and a tracker with gaps tells you nothing.</p></div>
+    </div>
   </section>
 
   <div class="next"><span class="m" style="color:var(--dim)">Back to</span>
