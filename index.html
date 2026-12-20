@@ -408,29 +408,36 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
       wash.addColorStop(0,'rgba(255,255,255,'+(0.26*o)+')'); wash.addColorStop(1,'rgba(255,255,255,0)');
       x.fillStyle=wash; x.fillRect(0,0,w,h);
 
-      var pts=[],cols=5,rows=3;
-      for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)
-        pts.push({x:w*(c+.5)/cols+Math.sin(r*2.1+c)*w*.045,
-                  y:h*(r+.5)/rows+Math.cos(c*1.6+r)*h*.09,
-                  hub:((r*cols+c)%4===1)});
+      /* four small crews, each finishing a mission together.
+         deliberately NOT a mesh: missions are small groups, not follower graphs */
+      var crews=[{cx:.22,cy:.30,n:2,p:.62},{cx:.70,cy:.25,n:3,p:.40},
+                 {cx:.33,cy:.72,n:3,p:.78},{cx:.76,cy:.70,n:2,p:.52}];
+      var R=Math.min(w,h)*0.148;
 
-      /* hover: the network closes up, more friendships connect */
-      var reach = w*(0.25 + 0.13*o);
-      x.strokeStyle='#ffffff'; x.lineWidth=Math.max(1.1, w*0.006); x.lineCap='round';
-      pts.forEach(function(p,i){ pts.forEach(function(q,j){
-        if(j<=i) return;
-        if(Math.hypot(p.x-q.x,p.y-q.y) < reach){
-          x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(q.x,q.y); x.stroke(); }
-      }); });
+      crews.forEach(function(c,ci){
+        var cx=w*c.cx, cy=h*c.cy;
+        /* completion arc: partly done at rest, closes on hover */
+        var frac=Math.min(1, c.p + (1-c.p)*o);
+        x.strokeStyle='#ffffff'; x.lineWidth=Math.max(2, w*0.009); x.lineCap='butt';
+        x.beginPath(); x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+frac*6.2832); x.stroke();
+        /* the untravelled remainder, faint */
+        x.strokeStyle='rgba(255,255,255,.22)'; x.lineWidth=Math.max(1, w*0.004);
+        x.beginPath(); x.arc(cx,cy,R,-Math.PI/2+frac*6.2832,-Math.PI/2+6.2832); x.stroke();
 
-      pts.forEach(function(p){
-        var r=(p.hub? w*0.026 : w*0.016)*(1+0.25*o);
-        x.fillStyle='#050505'; x.beginPath(); x.arc(p.x,p.y,r*1.9,0,6.3); x.fill();
-        x.fillStyle='#ffffff'; x.beginPath(); x.arc(p.x,p.y,r,0,6.3); x.fill();
-        if(p.hub){
-          x.strokeStyle='#ffffff'; x.lineWidth=Math.max(1,w*0.004);
-          x.beginPath(); x.arc(p.x,p.y,r*(2.1+0.9*o),0,6.3); x.stroke();
+        /* the crew rides ON the track, bunched at the leading edge.
+           keeping the centre empty: a ring with dots inside reads as a face */
+        var lead=-Math.PI/2 + frac*6.2832, mem=[];
+        for(var i=0;i<c.n;i++){
+          var a=lead - i*0.30;
+          mem.push([cx+Math.cos(a)*R, cy+Math.sin(a)*R]);
         }
+        var nr=Math.max(3, w*0.020)*(1+0.18*o);
+        mem.forEach(function(m,i){
+          x.fillStyle='#050505'; x.beginPath(); x.arc(m[0],m[1],nr*1.9,0,6.3); x.fill();
+          if(i===0){ x.fillStyle='#ffffff'; x.beginPath(); x.arc(m[0],m[1],nr,0,6.3); x.fill(); }
+          else { x.strokeStyle='#ffffff'; x.lineWidth=Math.max(1.4,w*0.0065);
+                 x.beginPath(); x.arc(m[0],m[1],nr*0.86,0,6.3); x.stroke(); }
+        });
       });
     },
     av: function(x,w,h,o){
