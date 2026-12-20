@@ -636,7 +636,13 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
               + Math.sin((x+y)*0.038 + t*0.00013)
               + Math.sin(Math.hypot(x-FW*0.7, y-FH*0.25)*0.05 - t*0.00031);
         v = (v + 4) / 8;                      /* 0..1 */
-        v = Math.pow(v, 9.0) * 0.34 * breath; /* bias dark: sparse dots */
+        /* confine the texture to the page margins: full at the edges,
+           gone before it reaches the content column, so nothing sits behind text */
+        var ex = Math.min(x, FW-1-x) / FW * 2;          /* 0 at edge, 1 at centre */
+        var edge = (0.42 - ex) / 0.20;
+        edge = edge < 0 ? 0 : (edge > 1 ? 1 : edge);
+        edge = edge*edge*(3 - 2*edge);                   /* smoothstep */
+        v = Math.pow(v, 7.0) * 0.60 * breath * edge;
         var g = 0;
         if (lit){
           var dx = x-gx, dy = y-gy, q = (dx*dx + dy*dy)*inv;
@@ -645,9 +651,9 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
         var th = (BAYER[(y&7)*8+(x&7)] + 0.5)/64;
         var on = v > th;
         var k = (y*FW + x)*4;
-        var c = on ? (96 + 92*g) : 7;
+        var c = on ? (118 + 92*g) : 7;
         d[k]=d[k+1]=d[k+2]= c;
-        d[k+3] = on ? (88 + 86*g) : 0;
+        d[k+3] = on ? (120 + 86*g) : 0;
       }
     }
     fx.putImageData(id,0,0);
