@@ -51,8 +51,8 @@
 /* Layout idea: a technical index. Mono annotation, hairline rules, dithered plates. */
 :root{
   color-scheme:dark;
-  --void:#09090a; --panel:#0d0d0e; --panel2:#121214;
-  --line:#1f1f22; --line2:#32323a;
+  --void:#050506; --panel:#0d0d0e; --panel2:#121214;
+  --line:#1f1f22; --line2:#32323a; --line3:#5b5b63;
   --ink:#ededee; --mute:#8d8d95; --dim:#7a7a83;
   --red:#d8402f;
   --display:"Unbounded","Trebuchet MS",sans-serif;
@@ -89,7 +89,7 @@ nav{position:sticky;top:0;z-index:30;background:rgba(9,9,10,.88);backdrop-filter
 .nav-links a{color:var(--dim);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
 .nav-links a:hover{color:var(--ink)}
 .nav-links a.live{color:var(--ink);border-bottom-color:var(--line2)}
-:focus-visible{outline:1px solid var(--line2);outline-offset:3px}
+:focus-visible{outline:1px solid var(--line3);outline-offset:3px}
 
 /* registration marks */
 .reg{position:relative}
@@ -107,7 +107,7 @@ h1{margin:0}
 .wordmark svg{display:block;width:100%;height:auto}
 .ink{fill:var(--ink)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(22px,4vw,56px);align-items:end;margin-top:clamp(22px,3vw,34px)}
-.positioning{font-size:clamp(15px,1.5vw,17px);line-height:1.62;color:var(--mute);margin:0;max-width:40ch}
+.positioning{font-size:clamp(15px,1.6vw,17.5px);line-height:1.62;color:var(--mute);margin:0;max-width:40ch}
 .positioning b{color:var(--ink);font-weight:500}
 .hero-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:14px 20px}
 .meta-k{color:var(--dim);margin-bottom:5px}
@@ -164,7 +164,7 @@ h2{font-family:var(--display);font-weight:500;font-size:clamp(19px,2.1vw,25px);l
 .cta h2{font-size:clamp(22px,3vw,34px);font-weight:700;margin-bottom:12px}
 .cta p{color:var(--mute);max-width:44ch;margin:0 0 24px;font-size:14.5px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-.btn{text-decoration:none;padding:12px 22px;border:1px solid var(--line2);color:var(--ink);
+.btn{text-decoration:none;padding:12px 22px;border:1px solid var(--line3);color:var(--ink);
   font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .btn.solid{background:var(--ink);color:var(--void);border-color:var(--ink)}
 .btn:hover{background:var(--panel2)}
@@ -737,7 +737,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     function play(){
       var starg=document.getElementById('starg'), ink=document.getElementById('introInk');
       intro.classList.remove('gone'); markRun();
-      var D=2400, runs=[];
+      var D=1800, runs=[];
       if (starg.animate){
         runs.push(starg.animate(
           [{transform:'rotate(0deg) scale(.16)', easing:'cubic-bezier(.33,0,.67,1)'},
