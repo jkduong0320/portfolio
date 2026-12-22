@@ -795,7 +795,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
   var cv=document.createElement('canvas'); host.appendChild(cv);
   var x=cv.getContext('2d');
   var mark=document.createElement('canvas'), grid=document.createElement('canvas'),
-      ins=document.createElement('canvas'), outs=document.createElement('canvas');
+      ins=document.createElement('canvas');
   var W=0,H=0,CW=9,CH=15,FS=15,RAD=0,COLS=0,ROWS=0,bits=null,flip=null;
   var mx=-1e5,my=-1e5,on=0,raf=0,ready=false;
 
@@ -804,7 +804,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     var r=host.getBoundingClientRect();
     if(r.width<2) return false;
     W=Math.round(r.width*dpr); H=Math.round(r.height*dpr);
-    [cv,mark,grid,ins,outs].forEach(function(c){c.width=W;c.height=H;});
+    [cv,mark,grid,ins].forEach(function(c){c.width=W;c.height=H;});
     CW=Math.max(6,Math.round(W/244)); CH=Math.round(CW*1.62); FS=Math.round(CW*1.66);
     RAD=W*0.118;
     COLS=Math.ceil(W/CW); ROWS=Math.ceil(H/CH);
@@ -850,18 +850,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     ic.drawImage(grid,0,0);
     ic.globalCompositeOperation='destination-in'; ic.drawImage(mark,0,0);
     ic.fillStyle=disc(ic,RAD,on,0.92*on); ic.fillRect(0,0,W,H);
-    var oc=outs.getContext('2d');
-    oc.globalCompositeOperation='source-over'; oc.clearRect(0,0,W,H);
-    oc.drawImage(grid,0,0);
-    oc.globalCompositeOperation='destination-out'; oc.drawImage(mark,0,0);
-    oc.globalCompositeOperation='destination-in';
-    oc.fillStyle=disc(oc,RAD*0.92,0.42*on,0.10*on); oc.fillRect(0,0,W,H);
     x.drawImage(mark,0,0);
     x.globalCompositeOperation='destination-out';
     x.fillStyle=disc(x,RAD,on,0.92*on); x.fillRect(0,0,W,H);
     x.globalCompositeOperation='source-over';
     x.drawImage(ins,0,0);
-    x.globalAlpha=0.9; x.drawImage(outs,0,0); x.globalAlpha=1;
     if(on>0.001) kick();
   }
   function kick(){ if(!raf) raf=requestAnimationFrame(frame); }
