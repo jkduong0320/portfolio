@@ -95,7 +95,7 @@ nav{position:sticky;top:0;z-index:30;background:rgba(9,9,10,.88);backdrop-filter
 /* registration marks */
 .reg{position:relative}
 .reg>.rm{position:absolute;width:9px;height:9px;pointer-events:none}
-.rm svg{width:100%;height:100%;display:block;stroke:var(--line2);stroke-width:1;fill:none}
+.rm svg{width:100%;height:100%;display:block;stroke:var(--red);stroke-width:1.1;fill:none;opacity:.85}
 .rm.a{top:-4.5px;left:-4.5px}.rm.b{top:-4.5px;right:-4.5px}
 .rm.c{bottom:-4.5px;left:-4.5px}.rm.d{bottom:-4.5px;right:-4.5px}
 
@@ -294,7 +294,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     <span class="ex-go m">Open case study <svg viewBox="0 0 13 8"><path d="M0 4h11M8 1l3 3-3 3"/></svg></span>
   </div>
   <div class="plate"><canvas data-plate="av"></canvas>
-    <span class="plate-tag">apl_shuttle.png</span><span class="plate-xy">[90.0, 04.1]</span></div>
+    <span class="plate-tag">adas_view &nbsp;how the vehicle sees</span><span class="plate-xy">[FOV 60°]</span></div>
 </a></div>
   </section>
 
@@ -364,6 +364,14 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     cv.width = w; cv.height = h;
     return { x: cv.getContext('2d', {willReadFrequently:true}), w: w, h: h };
   }
+
+  var AVSCAN = {body:null, lights:null, ready:0};
+  ['body','lights'].forEach(function(k){
+    var im = new Image();
+    im.onload = function(){ AVSCAN[k]=im; if(++AVSCAN.ready===2) drawAll(); };
+    im.onerror = function(){ AVSCAN.ready = -9; };
+    im.src = 'img/av/scan_' + k + '.png';
+  });
 
   var paint = {
     dolby: function(x,w,h,o){
@@ -443,53 +451,52 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     av: function(x,w,h,o){
       o=o||0;
       x.fillStyle='#000000'; x.fillRect(0,0,w,h);
-      var hz=h*0.40, cx=w*0.5;
 
-      var hazeR=Math.max(w,h)*0.42;
-      var hazeG=x.createRadialGradient(cx,hz,0,cx,hz,hazeR);
-      hazeG.addColorStop(0,'rgba(255,255,255,'+(0.24*o)+')');
-      hazeG.addColorStop(.42,'rgba(255,255,255,'+(0.04*o)+')');
-      hazeG.addColorStop(1,'rgba(255,255,255,0)');
-      x.fillStyle=hazeG; x.fillRect(0,0,w,h);
+      var vw = w*0.255, vh = vw*0.5;
+      var vx = w*0.030, vy = (h-vh)/2;
+      var ox = vx+vw-w*0.010, oy = vy+vh/2;
+      var R  = w*0.60, HA = 0.19 + 0.33*o;
 
-      x.save(); x.beginPath(); x.rect(0,hz,w,h-hz); x.clip();
+      /* field of view: a narrow forward beam that opens on hover */
+      x.beginPath(); x.moveTo(ox,oy);
+      for(var t=-HA;t<=HA;t+=0.02) x.lineTo(ox+R*Math.cos(t), oy-R*Math.sin(t));
+      x.lineTo(ox+R*Math.cos(HA), oy-R*Math.sin(HA)); x.closePath();
+      x.fillStyle='rgba(255,255,255,'+(0.055+0.10*o)+')'; x.fill();
 
-      x.strokeStyle='#ffffff'; x.lineWidth=Math.max(1,w*0.0045);
-      var rings = 4 + Math.round(3*o);
-      for(var r=1;r<=rings;r++){
-        var t=Math.pow(r/rings,2.0);
-        x.beginPath(); x.ellipse(cx, hz+(h-hz)*t*1.15, w*0.10+w*0.85*t, (w*0.10+w*0.85*t)*0.20, 0,0,6.3); x.stroke();
+      /* range rings, dotted; dim outside the field */
+      var fr=[0.26,0.45,0.64,0.83,1.0];
+      for(var k=0;k<fr.length;k++){
+        var rr=R*fr[k], step=0.013+0.004*k, dot=Math.max(1,w*0.0034);
+        for(var t2=-0.52;t2<0.52;t2+=step){
+          x.fillStyle='rgba(255,255,255,'+((Math.abs(t2)<=HA?0.74:0.26)-0.20*fr[k])+')';
+          x.fillRect(ox+rr*Math.cos(t2), oy-rr*Math.sin(t2), dot, dot);
+        }
       }
 
-      x.lineWidth=Math.max(2,w*0.011); x.lineCap='round';
-      x.beginPath(); x.moveTo(cx-w*0.035,hz); x.lineTo(cx-w*0.80,h); x.stroke();
-      x.beginPath(); x.moveTo(cx+w*0.035,hz); x.lineTo(cx+w*0.80,h); x.stroke();
-      x.lineWidth=Math.max(2,w*0.013);
-      for(var i=1;i<=5;i++){
-        var t0=Math.pow(i/6,2.1), t1=Math.pow((i+0.42)/6,2.1);
-        x.beginPath(); x.moveTo(cx,hz+(h-hz)*t0); x.lineTo(cx,hz+(h-hz)*t1); x.stroke();
-      }
-
-      x.fillStyle='#ffffff';
-      var pn = 42 + Math.round(40*o);
-      for(var k=0;k<pn;k++){
-        var tt=Math.pow((k%14)/14+0.06,1.8);
-        var py=hz+(h-hz)*tt;
-        var px=cx+(Math.sin(k*2.39)*0.55+Math.sin(k*5.11)*0.45)*(w*0.08+w*0.92*tt);
-        var sz=Math.max(1,w*0.0035+w*0.009*tt);
-        x.fillRect(px,py,sz,sz);
-      }
-      x.restore();
-
-      car(x, cx, hz+(h-hz)*0.30, w*0.26);
-
-      /* detection bracket tightens onto the car on hover */
-      var bw=w*0.30-(w*0.03)*o, bh=h*0.26-(h*0.03)*o;
-      var bx=cx-bw/2, by=hz+(h-hz)*0.30-bh*0.66, c=Math.min(bw,bh)*0.30;
-      x.strokeStyle='#ffffff'; x.lineWidth=Math.max(2,w*0.010);
-      [[bx,by,1,1],[bx+bw,by,-1,1],[bx,by+bh,1,-1],[bx+bw,by+bh,-1,-1]].forEach(function(q){
-        x.beginPath(); x.moveTo(q[0]+q[2]*c,q[1]); x.lineTo(q[0],q[1]); x.lineTo(q[0],q[1]+q[3]*c); x.stroke();
+      /* the two edges of the field */
+      x.strokeStyle='rgba(255,255,255,.95)'; x.lineWidth=Math.max(1.5,w*0.004);
+      [HA,-HA].forEach(function(e){
+        x.beginPath(); x.moveTo(ox,oy); x.lineTo(ox+R*Math.cos(e), oy-R*Math.sin(e)); x.stroke();
       });
+
+      /* returns: deterministic scatter inside the field */
+      for(var i=0;i<210;i++){
+        var ra=0.52*Math.sin(i*12.9898)*Math.cos(i*4.1414);
+        if(Math.abs(ra)>HA) continue;
+        var rd=0.17+0.83*Math.pow(Math.abs(Math.sin(i*7.233+1.7)),0.8);
+        var px=ox+R*rd*Math.cos(ra), py=oy-R*rd*Math.sin(ra);
+        if(px<0||px>w||py<0||py>h) continue;
+        var near=1-rd, sz2=Math.max(1,w*0.002+w*0.004*near);
+        x.fillStyle='rgba(255,255,255,'+(0.55+0.40*near)+')';
+        x.fillRect(px,py,sz2,sz2);
+      }
+
+      /* the shuttle, plan view, from the project render */
+      if(AVSCAN.ready===2){
+        x.globalAlpha=0.80; x.drawImage(AVSCAN.body, vx, vy, vw, vh);
+        x.globalAlpha=0.12+0.86*o; x.drawImage(AVSCAN.lights, vx, vy, vw, vh);
+        x.globalAlpha=1;
+      }
     },
     gasha: function(x,w,h,o){
       o = o || 0;
