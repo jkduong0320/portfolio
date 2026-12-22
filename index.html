@@ -434,15 +434,6 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
       var sw=pw*0.26, sh=Math.max(2,lw*0.8);
       x.fillRect(px+(pw-sw)/2, py+ph*0.052, sw, sh);
 
-      /* the message: dark type once the screen is lit, white while it sleeps */
-      var lines = o>0.5 ? ['NEW','MISSION!'] : ['LEVEL','UP'];
-      x.fillStyle = o>0.5 ? '#000000' : '#ffffff';
-      x.textAlign='center'; x.textBaseline='middle';
-      var fs=Math.round(pw*0.17);
-      x.font='700 '+fs+'px "JetBrains Mono", ui-monospace, monospace';
-      var cy=py+ph*0.47, gap=fs*1.22;
-      lines.forEach(function(L,n){ x.fillText(L, px+pw/2, cy + (n-(lines.length-1)/2)*gap); });
-
       /* home indicator */
       x.fillStyle = o>0.5 ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.55)';
       var hw=pw*0.34, hh=Math.max(2,lw*0.7);
@@ -582,6 +573,27 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
   }
 
   var openState = {};        /* per-plate reveal, 0..1 */
+
+  /* drawn AFTER the dither so type keeps its edges */
+  var paintOver = {
+    levelup: function(x,w,h,o){
+      var ph=h*0.76, pw=ph*0.53, px=(w-pw)/2, py=(h-ph)/2;
+      var lines = o>0.5 ? ['NEW','MISSION!'] : ['LEVEL','UP'];
+      var fs=Math.round(pw*0.19);
+      x.textAlign='center'; x.textBaseline='middle';
+      x.font='700 '+fs+'px "JetBrains Mono", ui-monospace, monospace';
+      var cy=py+ph*0.47, gap=fs*1.28;
+      /* knock the type out of whatever is behind it, then fill */
+      lines.forEach(function(L,n){
+        var ty = cy + (n-(lines.length-1)/2)*gap;
+        x.lineJoin='round'; x.lineWidth=Math.max(3, fs*0.30);
+        x.strokeStyle = o>0.5 ? 'rgba(255,255,255,.92)' : 'rgba(0,0,0,.92)';
+        x.strokeText(L, px+pw/2, ty);
+        x.fillStyle = o>0.5 ? '#0a0a0b' : '#ffffff';
+        x.fillText(L, px+pw/2, ty);
+      });
+    }
+  };
   function drawPlate(cv){
     var k = cv.getAttribute('data-plate');
     if (!paint[k]) return;
@@ -589,6 +601,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     if (g.w < 3 || g.h < 3) return;
     paint[k](g.x, g.w, g.h, openState[k] || 0);
     dither(g.x, g.w, g.h);
+    if (paintOver[k]) paintOver[k](g.x, g.w, g.h, openState[k] || 0);
   }
   function drawAll(){ document.querySelectorAll('canvas[data-plate]').forEach(drawPlate); }
 
