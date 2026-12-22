@@ -104,8 +104,10 @@ nav{position:sticky;top:0;z-index:30;background:rgba(9,9,10,.88);backdrop-filter
 .status{display:inline-flex;align-items:center;gap:8px;color:var(--mute);border:1px solid var(--line);padding:6px 13px;margin-bottom:var(--s4)}
 .status i{width:5px;height:5px;border-radius:50%;background:var(--red);flex:none}
 h1{margin:0}
-.wordmark{display:block;width:100%}
+.wordmark{display:block;width:100%;position:relative}
 .wordmark svg{display:block;width:100%;height:auto}
+.wordmark canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wordmark.is-canvas svg{visibility:hidden}
 .ink{fill:var(--ink)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--s7);align-items:end;margin-top:var(--s5)}
 .positioning{font-size:clamp(15px,1.6vw,17.5px);line-height:1.62;color:var(--mute);margin:0;max-width:40ch}
@@ -781,5 +783,112 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
 })();
 </script>
 <script>/*yr-auto*/try{var y=new Date().getFullYear();document.querySelectorAll(".yr").forEach(function(n){n.textContent=y;});}catch(e){}</script>
+
+<script>
+/* wordmark: solid by default; the cursor dissolves what it covers into 1s and 0s */
+(function(){
+  if(!window.matchMedia||!matchMedia('(pointer:fine) and (hover:hover)').matches) return;
+  var host=document.querySelector('.wordmark'); if(!host) return;
+  var svg=host.querySelector('svg'); if(!svg) return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var cv=document.createElement('canvas'); host.appendChild(cv);
+  var x=cv.getContext('2d');
+  var mark=document.createElement('canvas'), grid=document.createElement('canvas'),
+      ins=document.createElement('canvas'), outs=document.createElement('canvas');
+  var W=0,H=0,CW=9,CH=15,FS=15,RAD=0,COLS=0,ROWS=0,bits=null,flip=null;
+  var mx=-1e5,my=-1e5,on=0,raf=0,ready=false;
+
+  function build(){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var r=host.getBoundingClientRect();
+    if(r.width<2) return false;
+    W=Math.round(r.width*dpr); H=Math.round(r.height*dpr);
+    [cv,mark,grid,ins,outs].forEach(function(c){c.width=W;c.height=H;});
+    CW=Math.max(6,Math.round(W/244)); CH=Math.round(CW*1.62); FS=Math.round(CW*1.66);
+    RAD=W*0.118;
+    COLS=Math.ceil(W/CW); ROWS=Math.ceil(H/CH);
+    bits=new Uint8Array(COLS*ROWS); flip=new Float64Array(COLS*ROWS);
+    for(var i=0;i<bits.length;i++){bits[i]=Math.random()<0.5?0:1; flip[i]=Math.random()*2500;}
+    return true;
+  }
+  function raster(cb){
+    var c=svg.cloneNode(true);
+    c.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    c.setAttribute('fill','#ededee'); c.setAttribute('width',W); c.setAttribute('height',H);
+    var b=new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml;charset=utf-8'});
+    var u=URL.createObjectURL(b), im=new Image();
+    im.onload=function(){ var m=mark.getContext('2d'); m.clearRect(0,0,W,H);
+      m.drawImage(im,0,0,W,H); URL.revokeObjectURL(u); cb(true); };
+    im.onerror=function(){ URL.revokeObjectURL(u); cb(false); };
+    im.src=u;
+  }
+  function disc(ctx,rad,a0,a1){
+    var g=ctx.createRadialGradient(mx,my,0,mx,my,rad);
+    g.addColorStop(0,'rgba(0,0,0,'+a0+')'); g.addColorStop(0.72,'rgba(0,0,0,'+a1+')');
+    g.addColorStop(1,'rgba(0,0,0,0)'); return g;
+  }
+  function paintGrid(t){
+    var g=grid.getContext('2d'); g.clearRect(0,0,W,H);
+    g.font='700 '+FS+'px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+    g.textAlign='center'; g.textBaseline='middle'; g.fillStyle='#ffffff';
+    var r2=RAD*RAD*1.35;
+    for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
+      var i=r*COLS+c, px=c*CW+CW/2, py=r*CH+CH/2, dx=px-mx, dy=py-my;
+      if(!reduce && (dx*dx+dy*dy)<r2 && t>flip[i]){ bits[i]=Math.random()<0.5?0:1; flip[i]=t+80+Math.random()*380; }
+      g.fillText(bits[i]?'1':'0', px, py);
+    }
+  }
+  function frame(now){
+    raf=0;
+    if(!ready) return;
+    x.clearRect(0,0,W,H);
+    if(on<=0.001){ x.drawImage(mark,0,0); return; }
+    paintGrid(now);
+    var ic=ins.getContext('2d');
+    ic.globalCompositeOperation='source-over'; ic.clearRect(0,0,W,H);
+    ic.drawImage(grid,0,0);
+    ic.globalCompositeOperation='destination-in'; ic.drawImage(mark,0,0);
+    ic.fillStyle=disc(ic,RAD,on,0.92*on); ic.fillRect(0,0,W,H);
+    var oc=outs.getContext('2d');
+    oc.globalCompositeOperation='source-over'; oc.clearRect(0,0,W,H);
+    oc.drawImage(grid,0,0);
+    oc.globalCompositeOperation='destination-out'; oc.drawImage(mark,0,0);
+    oc.globalCompositeOperation='destination-in';
+    oc.fillStyle=disc(oc,RAD*0.92,0.42*on,0.10*on); oc.fillRect(0,0,W,H);
+    x.drawImage(mark,0,0);
+    x.globalCompositeOperation='destination-out';
+    x.fillStyle=disc(x,RAD,on,0.92*on); x.fillRect(0,0,W,H);
+    x.globalCompositeOperation='source-over';
+    x.drawImage(ins,0,0);
+    x.globalAlpha=0.9; x.drawImage(outs,0,0); x.globalAlpha=1;
+    if(on>0.001) kick();
+  }
+  function kick(){ if(!raf) raf=requestAnimationFrame(frame); }
+
+  host.addEventListener('pointermove',function(e){
+    var r=cv.getBoundingClientRect();
+    mx=(e.clientX-r.left)*(W/r.width); my=(e.clientY-r.top)*(H/r.height);
+    on=1; kick();
+  });
+  host.addEventListener('pointerleave',function(){
+    on=0; mx=my=-1e5; kick();
+  });
+  var rt;
+  addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){
+    if(!build()) return; ready=false;
+    raster(function(ok){ ready=ok; if(ok) kick(); });
+  },180); });
+
+  function start(){
+    if(!build()) { setTimeout(start,200); return; }
+    raster(function(ok){
+      if(!ok) return;                     /* leave the SVG alone if anything failed */
+      ready=true; host.classList.add('is-canvas'); kick();
+    });
+  }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
 </body>
 </html>
