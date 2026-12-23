@@ -175,6 +175,7 @@ figcaption{margin-top:9px;color:var(--dim)}
 .pg-notes p{margin:0;font-size:13.5px;line-height:1.55;color:var(--mute)}
 @media(min-width:760px){.pg-notes{grid-template-columns:repeat(3,1fr)}}
 .pg-hero{margin-top:22px}
+.pg-play{margin-top:20px}
 .pg-cap{margin-top:14px;color:var(--dim);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
 /* before / after */
@@ -294,6 +295,38 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
     <h1 class="rv d1">Things nobody assigned me</h1>
     <p class="standfirst rv d2">Side work, course projects that went sideways in a good way, and tools I built because I wanted to use them. Less process, more artifact.</p>
   </header>
+
+  <section class="pg rv">
+    <div class="pg-h">
+      <h2>Roll 4 Rails</h2>
+      <span class="pg-meta m">Personal &nbsp;&middot;&nbsp; Playable &nbsp;&middot;&nbsp; Dec 2026</span>
+    </div>
+    <p class="pg-lead">A turn-based RPG where a four-person crew fights through a festival crowd to reach the rails before the headliner goes on. <b>I designed it and directed the build. The code is AI, the enemies are AI, and the four leads are my sketches cleaned up.</b> Classes, moves and statuses come out of actual scene culture rather than fantasy: the Techno Tank opens with Hakken, the House Healer hypes the crowd with Whistle, and the Wizard&rsquo;s ultimate is Drop the Bass.</p>
+
+    <div class="chips rv d1">
+      <span class="chip m">Four classes, four genres</span><span class="chip m">Shared dice mana</span>
+      <span class="chip m">Branching set times map</span><span class="chip m">Two-phase boss</span>
+      <span class="chip m">Plays in the browser</span>
+    </div>
+
+    <figure class="rv d1 wipe pg-hero"><div class="shot"><i></i><i></i><i></i><i></i><img src="img/r4r/map.png" alt="The set times map: four stages across the top, six hourly time slots down the side, each cell a fight, tough fight, event, vendor or chill zone, with the KAIJU headliner at 11 PM" loading="lazy" width="1280" height="800"></div>
+      <figcaption class="m">The map &nbsp;&middot;&nbsp; six hours of set times, one choice an hour</figcaption></figure>
+
+    <div class="pg-duo">
+      <figure class="rv d1 wipe"><div class="shot"><i></i><i></i><i></i><i></i><img src="img/r4r/battle.jpg" alt="A fight in progress: the four-person crew stands left of an Anti-PLUR Fan, a Pickpocket and a Security Officer, each enemy captioned with the move it will use next, with the shared mana bar and the Wizard's four moves and their costs along the bottom" loading="lazy" width="1280" height="800"></div>
+        <figcaption class="m">A fight &nbsp;&middot;&nbsp; enemies show their next move, the crew shares one pool</figcaption></figure>
+      <figure class="rv d2 wipe"><div class="shot"><i></i><i></i><i></i><i></i><img src="img/r4r/title.jpg" alt="Title screen: the Roll 4 Rails logo above the four playable characters lined up in front of a night skyline and stage lights" loading="lazy" width="1280" height="800"></div>
+        <figcaption class="m">Title &nbsp;&middot;&nbsp; one class per genre</figcaption></figure>
+    </div>
+
+    <p class="pg-play"><a class="btn" href="https://roll4rails.jadenduong.design/" target="_blank" rel="noopener">Play it &rarr;</a></p>
+
+    <div class="pg-notes rv d1">
+      <div><div class="k m">What broke 01</div><p>The first build was laid out like a web dashboard. Cards, a header, body copy. It had all the rules and none of the feeling, because I had designed a settings page for a fight. Rebuilt as a full-screen stage: name plates over the enemies, dice thrown onto the floor, chunky move buttons in each character&rsquo;s colour.</p></div>
+      <div><div class="k m">What broke 02</div><p>Sixteen statuses and no way to look any of them up. I knew what Provoked and Taxed did because I wrote them. A first-time player had to guess from one line of combat log. The rules now live in a panel you can open mid-fight.</p></div>
+      <div><div class="k m">What broke 03</div><p>Fight, item, fight. Every run was identical, so there was no reason to play twice. The set times schedule fixed it: each hour you pick which set to catch, and the stage you choose makes that character&rsquo;s moves cost less. Wanting the Bass Tent for the Wizard while the crew needs the chill zone is the whole decision.</p></div>
+    </div>
+  </section>
 
   <section class="pg rv">
     <div class="pg-h">
