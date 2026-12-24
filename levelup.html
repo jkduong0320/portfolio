@@ -271,6 +271,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
   input[type=text],input[type=number],input[type=date],textarea,select{cursor:text}
 }
 .samp{margin-top:14px;color:var(--dim);font-size:13px;line-height:1.65;max-width:72ch}
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.screens figure{margin:0}
+.screens img{width:100%;max-width:100%;height:auto;display:block}
+@media(max-width:860px){.screens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.screens{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -403,6 +408,21 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
         </div>
         <figcaption class="m">Toggle to compare &nbsp;&middot;&nbsp; wireframe against high fidelity</figcaption>
       </figure>
+
+      <div class="screens rv d1">
+        <figure><div class="shot"><i></i><i></i><i></i><i></i><img src="img/lu/s/feed.jpg" alt="Home feed: a cooperative post from four friends on a hike, tagged Wilderness Explorer plus 100 XP, with comments below" loading="lazy" width="389" height="845"></div>
+          <figcaption class="m">Feed &nbsp;&middot;&nbsp; posts belong to everyone who was there</figcaption></figure>
+        <figure><div class="shot"><i></i><i></i><i></i><i></i><img src="img/lu/s/missions.jpg" alt="Missions list grouped into daily, weekly, monthly and custom tiers, each with an XP value" loading="lazy" width="389" height="845"></div>
+          <figcaption class="m">Missions &nbsp;&middot;&nbsp; daily, weekly, monthly, custom</figcaption></figure>
+        <figure><div class="shot"><i></i><i></i><i></i><i></i><img src="img/lu/s/compose.jpg" alt="Post composer showing one photo added and a disabled button reading Waiting for Friends to Add Photos" loading="lazy" width="388" height="845"></div>
+          <figcaption class="m">Compose &nbsp;&middot;&nbsp; you cannot post alone</figcaption></figure>
+        <figure><div class="shot"><i></i><i></i><i></i><i></i><img src="img/lu/s/posted.jpg" alt="Completed post with dot pagination under the photo and a Mission Complete button" loading="lazy" width="388" height="845"></div>
+          <figcaption class="m">Posted &nbsp;&middot;&nbsp; dots added after testing</figcaption></figure>
+        <figure><div class="shot"><i></i><i></i><i></i><i></i><img src="img/lu/s/activity.jpg" alt="Activity centre listing comments and reactions with the XP each one added" loading="lazy" width="389" height="845"></div>
+          <figcaption class="m">Activity &nbsp;&middot;&nbsp; the screen behind the star icon</figcaption></figure>
+        <figure><div class="shot"><i></i><i></i><i></i><i></i><img src="img/lu/s/profile.jpg" alt="Profile with an Explorer Archetype label, mission and friend counts, per-friendship levels and pinned memories" loading="lazy" width="389" height="845"></div>
+          <figcaption class="m">Profile &nbsp;&middot;&nbsp; levels sit on friendships, not on you</figcaption></figure>
+      </div>
     </div>
   </section>
 
