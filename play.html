@@ -273,7 +273,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
 .ethics p:first-of-type{margin-top:0}
 .ethics b{color:var(--ink);font-weight:500}
 /* ---- cartridge bay ---- */
-.bay{--cartw:clamp(230px,31vw,400px);
+.bay{--cartw:clamp(300px,31vw,400px);
   position:relative;grid-column:1/-1;height:calc(var(--cartw)*1.16 + 46px);margin:6px 0 2px;
   perspective:1300px;perspective-origin:50% 40%;overflow:hidden}
 .slot{position:absolute;left:50%;top:calc(var(--cartw)*0.952 - var(--cartw)*0.0918);
@@ -299,20 +299,33 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
   transform:translate3d(0,calc(var(--cartw)*0.175 + 8px),10px) rotateX(-6deg)}
 .cart.settle{transition:transform .09s ease-out;
   transform:translate3d(0,calc(var(--cartw)*0.157 + 8px),10px) rotateX(-6deg)}
-.bay-nav{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);z-index:40;
-  display:flex;justify-content:center;font-family:var(--mono);font-size:10px;
-  letter-spacing:.16em;color:var(--dim);text-align:center}
-/* arrows flank the cartridge: its box starts at cartw*0.30 and is cartw*0.6447 tall */
+/* Desktop: the wrapper is dissolved so the arrows anchor to .bay, not to it,
+   and they flank the cartridge (its box starts at cartw*0.30, cartw*0.6447 tall). */
+.bay-nav{display:contents}
 .bay-arrow{position:absolute;top:calc(var(--cartw)*0.622);transform:translateY(-50%);z-index:40;
   width:32px;height:46px;display:flex;align-items:center;justify-content:center;
   background:rgba(5,5,6,.86);border:1px solid var(--line2);
   color:var(--ink);font:300 18px/1 var(--body);cursor:pointer}
 .bay-arrow:hover{border-color:var(--line3)}
 .bay-arrow:focus-visible{outline:2px solid var(--line3);outline-offset:4px}
-.bay-arrow.bay-prev{right:calc(50% + var(--cartw)/2 + 14px)}
-.bay-arrow.bay-next{left:calc(50% + var(--cartw)/2 + 14px)}
-.bay-ttl{min-width:124px;text-align:center;color:var(--mute)}
+.bay-prev{right:calc(50% + var(--cartw)/2 + 14px)}
+.bay-next{left:calc(50% + var(--cartw)/2 + 14px)}
+.bay-ttl{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);z-index:40;
+  display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.3;
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-align:center}
+.bay-ttl b{font-weight:400;color:var(--mute)}
+.bay-ttl i{font-style:normal;color:var(--dim);font-size:10px;letter-spacing:.13em}
 @media(max-width:860px){.cart[data-pos="2"]{opacity:0}}
+/* Phones: the cartridge takes the whole column and the arrows drop under it,
+   because flanking arrows cost 92px of a 353px column. */
+@media(max-width:640px){
+  .bay{--cartw:min(90vw,calc(100vw - 40px),400px);height:calc(var(--cartw)*1.16 + 62px)}
+  .bay-nav{display:flex;position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+    z-index:40;gap:14px;align-items:center}
+  .bay-arrow{position:static;transform:none;width:40px;height:36px}
+  .bay-ttl{position:static;transform:none;bottom:auto;left:auto}
+}
+@media(max-width:360px){.bay-ttl i{display:none}}
 @media(prefers-reduced-motion:reduce){.cart,.slot{transition:none!important}}
 .bay-how{display:none;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
   text-transform:uppercase;color:var(--dim);margin:var(--s5) 0 0;grid-column:1/-1}
@@ -320,10 +333,6 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
 .jsb.booted .bay-how{display:none}
 .pg-kick{font-family:var(--mono);font-size:10px;letter-spacing:.16em;
   text-transform:uppercase;color:var(--mute);margin:0 0 10px;max-width:62ch}
-.bay-ttl{min-width:210px;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.3;text-align:center}
-.bay-ttl b{font-weight:400;color:var(--mute)}
-.bay-ttl i{font-style:normal;color:var(--dim);font-size:10px;letter-spacing:.13em}
-@media(max-width:520px){.bay-ttl{min-width:0}.bay-ttl i{display:none}}
 /* ---- console screen ---- */
 .jsb #entries{display:none}
 .bay{transition:height .34s cubic-bezier(.22,.9,.3,1),opacity .22s ease,margin .34s ease,
@@ -398,10 +407,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
       <button class="cart" type="button" data-go="b03" data-what="Chrome-on-black dashboard" data-ttl="B_03 &middot; Habit tracker">
         <img src="img/carts/cart-b03.png" width="760" height="490" alt="Habit tracker cartridge"></button>
     </div>
-    <button class="bay-arrow bay-prev" type="button" id="bprev" aria-label="Previous cartridge">&#8249;</button>
-    <button class="bay-arrow bay-next" type="button" id="bnext" aria-label="Next cartridge">&#8250;</button>
     <div class="bay-nav">
+      <button class="bay-arrow bay-prev" type="button" id="bprev" aria-label="Previous cartridge">&#8249;</button>
       <span class="bay-ttl" id="bttl"><b id="bttln"></b><i id="bttlw"></i></span>
+      <button class="bay-arrow bay-next" type="button" id="bnext" aria-label="Next cartridge">&#8250;</button>
     </div>
   </div>
 
