@@ -308,6 +308,16 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
 .bay-ttl{min-width:124px;text-align:center;color:var(--mute)}
 @media(max-width:860px){.cart[data-pos="2"]{opacity:0}}
 @media(prefers-reduced-motion:reduce){.cart,.slot{transition:none!important}}
+.bay-how{display:none;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--dim);margin:var(--s5) 0 0;grid-column:1/-1}
+.jsb .bay-how{display:block}
+.jsb.booted .bay-how{display:none}
+.pg-kick{font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin:0 0 10px;max-width:62ch}
+.bay-ttl{min-width:210px;display:flex;flex-direction:column;gap:3px;line-height:1.3}
+.bay-ttl b{font-weight:400;color:var(--mute)}
+.bay-ttl i{font-style:normal;color:var(--dim);font-size:10px;letter-spacing:.13em}
+@media(max-width:520px){.bay-ttl{min-width:0}.bay-ttl i{display:none}}
 /* ---- console screen ---- */
 .jsb #entries{display:none}
 .bay{transition:height .34s cubic-bezier(.22,.9,.3,1),opacity .22s ease,margin .34s ease}
@@ -367,19 +377,21 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
     <p class="standfirst rv d2">Side work, course projects that went sideways in a good way, and tools I built because I wanted to use them. Less process, more artifact.</p>
   </header>
 
+  <p class="bay-how m">Click a cartridge to load it. Use the arrows to see the others.</p>
+
   <div class="bay" id="bay">
     <div class="slot" id="bslot"><img src="img/carts/mouth.png" width="1040" height="220" alt=""></div>
     <div class="stack" id="bstack">
-      <button class="cart" type="button" data-go="b01" data-ttl="B_01 &middot; Roll 4 Rails">
+      <button class="cart" type="button" data-go="b01" data-what="Turn-based RPG" data-ttl="B_01 &middot; Roll 4 Rails">
         <img src="img/carts/cart-b01.png" width="760" height="490" alt="Roll 4 Rails cartridge"></button>
-      <button class="cart" type="button" data-go="b02" data-ttl="B_02 &middot; Capy &amp; Co.">
+      <button class="cart" type="button" data-go="b02" data-what="Cardboard gacha machine, 3D-printed toys, NFC app" data-ttl="B_02 &middot; Capy &amp; Co.">
         <img src="img/carts/cart-b02.png" width="760" height="490" alt="Capy and Co. cartridge"></button>
-      <button class="cart" type="button" data-go="b03" data-ttl="B_03 &middot; Habit tracker">
+      <button class="cart" type="button" data-go="b03" data-what="Chrome-on-black dashboard" data-ttl="B_03 &middot; Habit tracker">
         <img src="img/carts/cart-b03.png" width="760" height="490" alt="Habit tracker cartridge"></button>
     </div>
     <div class="bay-nav">
       <button type="button" id="bprev" aria-label="Previous cartridge">&#8249;</button>
-      <span class="bay-ttl" id="bttl"></span>
+      <span class="bay-ttl" id="bttl"><b id="bttln"></b><i id="bttlw"></i></span>
       <button type="button" id="bnext" aria-label="Next cartridge">&#8250;</button>
     </div>
   </div>
@@ -393,11 +405,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
 
   <div id="entries">
   <section class="pg rv" id="b01">
+    <p class="pg-kick m">Turn-based RPG</p>
     <div class="pg-h">
       <h2>Roll 4 Rails</h2>
       <span class="pg-meta m">Personal &nbsp;&middot;&nbsp; Playable &nbsp;&middot;&nbsp; Dec 2026</span>
     </div>
-    <p class="pg-lead">A turn-based RPG where a four-person crew fights through a festival crowd to reach the rails before the headliner goes on. <b>I designed it and directed the build. The code is AI, the enemies are AI, and the four leads are my sketches cleaned up.</b> Classes, moves and statuses come out of actual scene culture rather than fantasy: the Techno Tank opens with Hakken, the House Healer hypes the crowd with Whistle, and the Wizard&rsquo;s ultimate is Drop the Bass.</p>
+    <p class="pg-lead">A four-person crew fights through a festival crowd to reach the rails before the headliner goes on. <b>I designed it and directed the build. The code is AI, the enemies are AI, and the four leads are my sketches cleaned up.</b> Classes, moves and statuses come out of actual scene culture rather than fantasy: the Techno Tank opens with Hakken, the House Healer hypes the crowd with Whistle, and the Wizard&rsquo;s ultimate is Drop the Bass.</p>
 
     <div class="chips rv d1">
       <span class="chip m">Four classes, four genres</span><span class="chip m">Shared dice mana</span>
@@ -425,11 +438,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
   </section>
 
   <section class="pg rv" id="b02">
+    <p class="pg-kick m">Cardboard gacha machine, 3D-printed toy line, and an NFC app that summons the figure you just pulled</p>
     <div class="pg-h">
       <h2>Capy &amp; Co.</h2>
       <span class="pg-meta m">CGT 27108 &nbsp;&middot;&nbsp; Team of 4 &nbsp;&middot;&nbsp; Spring 2025</span>
     </div>
-    <p class="pg-lead">A working cardboard gacha machine, a 3D-printed toy line, and an NFC companion app that summons the figure you just pulled. <b>Participants designed the toys, not us.</b> A co-design workshop picked the theme, sketched the figures, chose the final six, and set the rarity tiers. Capybara at 1 in 30, Ash Animals and Nature Sprites at 1 in 15, Bunny Truck, Taco Dog and Tuxedo Duck at 1 in 10.</p>
+    <p class="pg-lead"><b>Participants designed the toys, not us.</b> A co-design workshop picked the theme, sketched the figures, chose the final six, and set the rarity tiers. Capybara at 1 in 30, Ash Animals and Nature Sprites at 1 in 15, Bunny Truck, Taco Dog and Tuxedo Duck at 1 in 10.</p>
 
     <div class="chips rv d1">
       <span class="chip m">4 interviews</span><span class="chip m">8-person co-design workshop</span>
@@ -467,11 +481,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
   </section>
 
   <section class="pg rv" id="b03">
+    <p class="pg-kick m">Chrome-on-black dashboard I built for myself</p>
     <div class="pg-h">
       <h2>Habit tracker</h2>
       <span class="pg-meta m">Personal &nbsp;&middot;&nbsp; Built and running</span>
     </div>
-    <p class="pg-lead">A chrome-on-black dashboard I built for myself. Core and bonus habits with streaks and a heatmap, mood, energy, sleep and water logging, weight against a goal, a budget with accounts and spending by category, a gratitude journal, and a tagged idea capture.</p>
+    <p class="pg-lead">Core and bonus habits with streaks and a heatmap, mood, energy, sleep and water logging, weight against a goal, a budget with accounts and spending by category, a gratitude journal, and a tagged idea capture.</p>
     <div class="chips rv d1">
       <span class="chip m">Built for one user</span><span class="chip m">Runs on live data</span>
       <span class="chip m">Gmail parsing for spend</span><span class="chip m">Six views</span>
@@ -509,8 +524,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
       slot=document.getElementById('bslot'), ttl=document.getElementById('bttl'),
       order=[0,1,2], busy=false,
       reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var ttlN=document.getElementById('bttln'), ttlW=document.getElementById('bttlw');
   function paint(){ order.forEach(function(c,p){ carts[c].dataset.pos=p; });
-    ttl.innerHTML=carts[order[0]].dataset.ttl; }
+    var f=carts[order[0]];
+    ttlN.innerHTML=f.dataset.ttl; ttlW.textContent=f.dataset.what||''; }
   function shuffle(d){ if(busy) return;
     order = d>0 ? order.slice(1).concat(order[0]) : [order[order.length-1]].concat(order.slice(0,-1));
     paint(); }
@@ -525,6 +542,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
     sec.parentNode.insertBefore(marker,sec);
     scrBody.appendChild(sec);
     scrTtl.innerHTML=label; booted=id;
+    document.documentElement.classList.add('booted');
     var h0=bay.offsetHeight;
     bay.classList.add('off');
     scr.classList.add('on');
@@ -547,6 +565,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
       marker.parentNode.removeChild(marker); }
     else ent.appendChild(sec);
     marker=null; booted=null;
+    document.documentElement.classList.remove('booted');
     scr.classList.remove('on','boot'); scr.style.height=''; scr.style.overflow='';
     bay.classList.remove('off');
     if(!silent){ var c=carts[order[0]]; if(c) c.focus({preventScroll:true}); }
