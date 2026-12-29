@@ -272,6 +272,42 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
 .ethics p{margin-top:12px;max-width:72ch}
 .ethics p:first-of-type{margin-top:0}
 .ethics b{color:var(--ink);font-weight:500}
+/* ---- cartridge bay ---- */
+.bay{--cartw:clamp(230px,31vw,330px);
+  position:relative;grid-column:1/-1;height:calc(var(--cartw)*1.16 + 46px);margin:6px 0 2px;
+  perspective:1300px;perspective-origin:50% 40%;overflow:hidden}
+.slot{position:absolute;left:50%;top:calc(var(--cartw)*0.952 - var(--cartw)*0.0918);
+  width:calc(var(--cartw) + 56px);transform:translateX(-50%);
+  z-index:20;opacity:0;transition:opacity .2s ease;pointer-events:none}
+.slot.on{opacity:1}
+.slot img{width:100%;height:auto;display:block;image-rendering:pixelated}
+.stack{position:absolute;top:calc(var(--cartw)*0.30);left:50%;width:var(--cartw);
+  transform:translateX(-50%);transform-style:preserve-3d;z-index:10}
+.cart{position:absolute;top:0;left:0;width:100%;padding:0;border:0;background:none;cursor:pointer;
+  transform-origin:50% 100%;display:block;
+  transition:transform .42s cubic-bezier(.22,.9,.3,1),opacity .42s ease,filter .3s ease}
+.cart img{width:100%;height:auto;display:block;image-rendering:pixelated}
+.cart:focus-visible{outline:2px solid var(--line3);outline-offset:6px}
+.cart[data-pos="0"]{transform:translate3d(0,0,0) scale(1);opacity:1;z-index:3}
+.cart[data-pos="1"]{transform:translate3d(0,calc(var(--cartw)*-0.115),-50px) scale(.97);opacity:.5;z-index:2;filter:brightness(.55)}
+.cart[data-pos="2"]{transform:translate3d(0,calc(var(--cartw)*-0.218),-100px) scale(.94);opacity:.3;z-index:1;filter:brightness(.4)}
+.cart[data-pos="0"]:not(.flip):not(.seated):not(.settle):hover{
+  transform:translate3d(0,-7px,14px) scale(1.012)}
+.cart.flip{transition:transform .26s cubic-bezier(.3,.7,.3,1);
+  transform:translate3d(0,calc(var(--cartw)*-0.045),26px) rotateX(-22deg)}
+.cart.seated{transition:transform .28s cubic-bezier(.4,1.35,.5,1);
+  transform:translate3d(0,calc(var(--cartw)*0.175 + 8px),10px) rotateX(-6deg)}
+.cart.settle{transition:transform .09s ease-out;
+  transform:translate3d(0,calc(var(--cartw)*0.157 + 8px),10px) rotateX(-6deg)}
+.bay-nav{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);z-index:40;
+  display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:10px;
+  letter-spacing:.16em;color:var(--dim)}
+.bay-nav button{width:30px;height:28px;background:rgba(5,5,6,.86);border:1px solid var(--line2);
+  color:var(--ink);font:300 17px/1 var(--body);cursor:pointer}
+.bay-nav button:hover{border-color:var(--line3)}
+.bay-ttl{min-width:124px;text-align:center;color:var(--mute)}
+@media(max-width:860px){.cart[data-pos="2"]{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cart,.slot{transition:none!important}}
 </style>
 </head>
 <body>
@@ -296,7 +332,24 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
     <p class="standfirst rv d2">Side work, course projects that went sideways in a good way, and tools I built because I wanted to use them. Less process, more artifact.</p>
   </header>
 
-  <section class="pg rv">
+  <div class="bay" id="bay">
+    <div class="slot" id="bslot"><img src="img/carts/mouth.png" width="1040" height="220" alt=""></div>
+    <div class="stack" id="bstack">
+      <button class="cart" type="button" data-go="b01" data-ttl="B_01 &middot; Roll 4 Rails">
+        <img src="img/carts/cart-b01.png" width="760" height="490" alt="Roll 4 Rails cartridge"></button>
+      <button class="cart" type="button" data-go="b02" data-ttl="B_02 &middot; Capy &amp; Co.">
+        <img src="img/carts/cart-b02.png" width="760" height="490" alt="Capy and Co. cartridge"></button>
+      <button class="cart" type="button" data-go="b03" data-ttl="B_03 &middot; Habit tracker">
+        <img src="img/carts/cart-b03.png" width="760" height="490" alt="Habit tracker cartridge"></button>
+    </div>
+    <div class="bay-nav">
+      <button type="button" id="bprev" aria-label="Previous cartridge">&#8249;</button>
+      <span class="bay-ttl" id="bttl"></span>
+      <button type="button" id="bnext" aria-label="Next cartridge">&#8250;</button>
+    </div>
+  </div>
+
+  <section class="pg rv" id="b01">
     <div class="pg-h">
       <h2>Roll 4 Rails</h2>
       <span class="pg-meta m">Personal &nbsp;&middot;&nbsp; Playable &nbsp;&middot;&nbsp; Dec 2026</span>
@@ -328,7 +381,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
     </div>
   </section>
 
-  <section class="pg rv">
+  <section class="pg rv" id="b02">
     <div class="pg-h">
       <h2>Capy &amp; Co.</h2>
       <span class="pg-meta m">CGT 27108 &nbsp;&middot;&nbsp; Team of 4 &nbsp;&middot;&nbsp; Spring 2025</span>
@@ -370,9 +423,9 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
 
   </section>
 
-  <section class="pg rv">
+  <section class="pg rv" id="b03">
     <div class="pg-h">
-      <h2>Daily wellness hub</h2>
+      <h2>Habit tracker</h2>
       <span class="pg-meta m">Personal &nbsp;&middot;&nbsp; Built and running</span>
     </div>
     <p class="pg-lead">A chrome-on-black dashboard I built for myself. Core and bonus habits with streaks and a heatmap, mood, energy, sleep and water logging, weight against a goal, a budget with accounts and spending by category, a gratitude journal, and a tagged idea capture.</p>
@@ -403,6 +456,55 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
   <div class="next"><span class="m" style="color:var(--dim)">Back to</span>
     <a href="index.html#work">Selected work &rarr;</a></div>
 </div>
+
+<script>
+(function(){
+  var bay=document.getElementById('bay'); if(!bay) return;
+  var carts=[].slice.call(bay.querySelectorAll('.cart')),
+      slot=document.getElementById('bslot'), ttl=document.getElementById('bttl'),
+      order=[0,1,2], busy=false,
+      reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function paint(){ order.forEach(function(c,p){ carts[c].dataset.pos=p; });
+    ttl.innerHTML=carts[order[0]].dataset.ttl; }
+  function shuffle(d){ if(busy) return;
+    order = d>0 ? order.slice(1).concat(order[0]) : [order[order.length-1]].concat(order.slice(0,-1));
+    paint(); }
+  function glide(el,ms){
+    var start=window.pageYOffset,
+        end=el.getBoundingClientRect().top+start,
+        max=document.documentElement.scrollHeight-window.innerHeight;
+    if(end>max) end=max; if(end<0) end=0;
+    var d=end-start, t0=null;
+    if(Math.abs(d)<2) return;
+    function step(t){ if(t0===null) t0=t;
+      var p=Math.min((t-t0)/ms,1), e=p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
+      window.scrollTo(0,start+d*e);
+      if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function insert(){
+    if(busy) return;
+    var c=carts[order[0]], target=document.getElementById(c.dataset.go); if(!target) return;
+    if(reduce){ target.scrollIntoView(); return; }
+    busy=true; slot.classList.add('on');
+    setTimeout(function(){ c.classList.add('flip'); },70);
+    setTimeout(function(){ c.classList.remove('flip'); c.classList.add('seated'); },330);
+    setTimeout(function(){ c.classList.add('settle'); },580);
+    setTimeout(function(){ glide(target,900); },860);
+    setTimeout(function(){ c.classList.remove('seated','settle');
+      slot.classList.remove('on'); busy=false; },2300);
+  }
+  carts.forEach(function(c){ c.addEventListener('click',function(){
+    if(c.dataset.pos==='0') insert();
+    else { while(carts[order[0]]!==c) shuffle(1); } }); });
+  document.getElementById('bnext').addEventListener('click',function(){ shuffle(1); });
+  document.getElementById('bprev').addEventListener('click',function(){ shuffle(-1); });
+  bay.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){ e.preventDefault(); shuffle(1); }
+    if(e.key==='ArrowLeft'){ e.preventDefault(); shuffle(-1); } });
+  paint();
+})();
+</script>
 
 <footer><div class="foot m"><span>&copy; Jaden Duong, <span class="yr">2026</span></span><span>Designed and built by Jaden Duong</span></div></footer>
 
