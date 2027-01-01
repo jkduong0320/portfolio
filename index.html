@@ -436,7 +436,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     var im = new Image();
     im.onload = function(){ AVSCAN[k]=im; if(++AVSCAN.ready===2) drawAll(); };
     im.onerror = function(){ AVSCAN.ready = -9; };
-    im.src = 'img/av/scan_' + k + '.png';
+    im.src = 'img/av/scan_' + k + '.webp';
   });
 
   var paint = {
