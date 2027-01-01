@@ -1,0 +1,138 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[left=0.6in,right=0.6in,top=0.38in,bottom=0.25in]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setmainfont{Inter}[Scale=0.915,RawFeature={-calt}]
+\setsansfont{Inter}[Scale=0.915,RawFeature={-calt}]
+\newfontfamily\mono{Latin Modern Mono}[Scale=0.9]
+\newfontfamily\monolight{Latin Modern Mono Light}[Scale=0.9]
+
+\definecolor{ink}{HTML}{111111}
+\definecolor{mute}{HTML}{6B6B6B}
+\definecolor{hair}{HTML}{BDBDBD}
+\color{ink}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\raggedbottom
+
+\setlist[itemize]{leftmargin=9pt, itemsep=1.2pt, topsep=1.5pt, parsep=0pt, label={\color{mute}\rule[0.2ex]{2.6pt}{2.6pt}}}
+
+\newcommand{\lnk}[2]{\href{#1}{#2}}
+\newcommand{\meta}[1]{{\mono\fontsize{7}{9}\selectfont\color{mute}#1}}
+
+\newlength{\lw}\setlength{\lw}{1.32in}
+\newlength{\gw}\setlength{\gw}{0.18in}
+\newlength{\rw}\setlength{\rw}{\dimexpr\textwidth-\lw-\gw\relax}
+
+\newcommand{\sect}[1]{%
+  \vspace{3pt}%
+  {\color{hair}\rule{\textwidth}{0.5pt}}\par\vspace{-1pt}%
+  {\mono\fontsize{7.5}{9}\selectfont\color{ink}\MakeUppercase{#1}}\par\vspace{3pt}%
+}
+
+\newcommand{\row}[2]{%
+  \noindent\begin{minipage}[t]{\lw}\raggedright #1\end{minipage}%
+  \hspace{\gw}%
+  \begin{minipage}[t]{\rw}\raggedright #2\end{minipage}\par\vspace{3.2pt}%
+}
+
+\newcommand{\ttl}[2]{{\bfseries\fontsize{9.8}{12}\selectfont #1}\hfill{\color{mute}\fontsize{8.6}{11}\selectfont #2}\par}
+
+\begin{document}
+
+% ---------- header ----------
+\noindent
+\begin{minipage}[t]{0.78\textwidth}
+  {\fontsize{27}{29}\selectfont\bfseries Jaden Duong}\par\vspace{3pt}
+  {\mono\fontsize{8}{10}\selectfont\color{mute}UX / PRODUCT DESIGNER \,\textbar\, PURDUE B.S. UXD 2026 \,\textbar\, INDIANAPOLIS, IN}\par\vspace{5pt}
+  {\fontsize{8.6}{11}\selectfont
+  \lnk{https://jadenduong.design}{\textbf{jadenduong.design}} \,\,/\,\, \lnk{mailto:jadenduong0320@gmail.com}{jadenduong0320@gmail.com} \,\,/\,\, (714) 548-8386 \,\,/\,\, \lnk{https://linkedin.com/in/jaden-duong-uxd}{linkedin.com/in/jaden-duong-uxd}}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.18\textwidth}
+  \raggedleft
+  \begin{tikzpicture}[baseline=0pt]
+    \fill[ink,rotate=-22] (0,0.42) .. controls (0.045,0.11) .. (0.42,0) .. controls (0.045,-0.11) .. (0,-0.42) .. controls (-0.045,-0.11) .. (-0.42,0) .. controls (-0.045,0.11) .. cycle;
+  \end{tikzpicture}
+\end{minipage}
+
+\vspace{2pt}
+
+% ---------- about ----------
+\sect{About}
+\row{\meta{Research-first.\\Built it myself.}}{%
+  Designer who starts with people and finishes in code. I run the research, design the system in Figma, and ship working software. Most recently a full-stack product built solo, plus interaction and systems work for sponsors including Dolby Laboratories and Johns Hopkins APL.
+}
+
+% ---------- experience ----------
+\sect{Experience}
+\row{\meta{06.2025 -- 05.2026\\Retail and dining group\\6 locations}}{%
+  \ttl{UX \& Brand Designer}{SJ Venture Group}
+  \begin{itemize}
+    \item Standardized digital assets (landing pages, social, menus) across \textbf{6 locations} using accessible UX patterns.
+    \item Built and documented a design system (type, spacing, components) that cut design QA cycles by \textbf{\textasciitilde50\%} and sped up production handoffs.
+    \item Mapped user flows and campaign journeys with stakeholders; delivered handoff-ready specs with edge cases to minimize rework in implementation.
+  \end{itemize}
+}
+
+% ---------- work ----------
+\sect{Selected Work}
+\row{\meta{01 \,/\, 01.2026 -- 04.2026\\Senior capstone\\Case study on portfolio}}{%
+  \ttl{Level Up: Gamified Social Media App}{Research, Figma, full-stack build}
+  \begin{itemize}
+    \item Defined requirements (private metrics, cooperative posting) from a \textbf{20-response survey} and a \textbf{9-participant co-design workshop}.
+    \item Designed in Figma and built the product solo in Next.js, Supabase, TypeScript, and Tailwind CSS, using AI tools (V0, Claude). Live demo: \lnk{https://levelup.jadenduong.design}{\textbf{levelup.jadenduong.design}}
+    \item Usability tested with \textbf{4 participants across 6 tasks}; all completed every task with little assistance. Fixed what broke: replaced a star icon that 2 of 4 read as ``favorites'' with a bell, and added dot pagination after 2 of 4 missed a swipeable carousel.
+  \end{itemize}
+}
+
+\row{\meta{02 \,/\, 08.2025 -- 12.2025\\Sponsor: Dolby Laboratories\\Case study on portfolio}}{%
+  \ttl{Hearing Wellness \& Audio Calibration App}{Mobile, research-led}
+  \begin{itemize}
+    \item Designed a mobile hearing test to reduce abandonment, cutting estimated time to \textbf{3--3.5 min} (2:44 of interaction time, 12 frequency checks) against a 5-minute limit.
+    \item Ran primary research with \textbf{16 participants} across three age groups; validated requirements across \textbf{3 stakeholder reviews}.
+  \end{itemize}
+}
+
+\row{\meta{03 \,/\, 01.2025 -- 05.2025\\Sponsor: Johns Hopkins APL\\Case study on portfolio}}{%
+  \ttl{Future of Autonomous Vehicles}{Policy, research, design fiction}
+  \begin{itemize}
+    \item Interviewed \textbf{11 experts} from APL, May Mobility, and Waymo; co-developed a \textbf{24-policy} roadmap across 4 domains and 3 phases.
+    \item Wrote a \textbf{5-scenario design fiction} surfacing equity and accessibility gaps for students, faculty, visitors, and accessibility-focused riders.
+  \end{itemize}
+}
+
+% ---------- leadership ----------
+\sect{Leadership}
+\row{\meta{04.2024 -- 05.2026}}{%
+  \ttl{Asian Student Union Board: President, Advisor}{}
+  Directed \textbf{30+ organizations} across \textbf{4 events} (\textbf{500+ attendees}); redesigned the coalition website around information architecture for easier resource discovery.
+}
+\row{\meta{09.2021 -- 05.2025}}{%
+  \ttl{Vietnamese Student Association: President, Vice President, Design Chair}{}
+  Led strategy and weekly board operations and produced visual identity assets across four years of growth.
+}
+\row{\meta{12.2023 -- 12.2025}}{%
+  \ttl{Kappa Pi Beta: Parliamentarian, Marketing and Design Head, Fundraising Director}{}
+}
+
+% ---------- skills ----------
+\sect{Skills}
+\row{\meta{Design}}{Figma (Variables, Dynamic Components) \textperiodcentered\ Design Systems \textperiodcentered\ Prototyping \textperiodcentered\ Wireframes \textperiodcentered\ Interaction and Visual Design \textperiodcentered\ Accessibility \textperiodcentered\ Handoff}
+\row{\meta{Research}}{User Research \textperiodcentered\ Usability Testing \textperiodcentered\ Co-Design Workshops \textperiodcentered\ Stakeholder Interviews \textperiodcentered\ Journey Mapping \textperiodcentered\ Synthesis}
+\row{\meta{Build}}{HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Supabase, Python, Java, C/C++ \textperiodcentered\ Webflow, Adobe Creative Suite, Canva, Git, V0, Claude}
+
+% ---------- education ----------
+\sect{Education}
+\row{\meta{05.2026}}{\ttl{Purdue University: B.S. in User Experience Design}{Also: Vietnamese, limited working proficiency}}
+
+\end{document}
