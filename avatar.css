@@ -1,0 +1,22 @@
+/* Jaden's star avatar. Shared by index.html and every case study.
+   The page owns the wrapper's size and position; everything inside is here. */
+
+[data-jdav]{position:relative;display:grid;place-items:center}
+
+[data-jdav] canvas{position:absolute;inset:-13%;width:126%;height:126%}
+
+[data-jdav] svg{position:relative;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 0 5px rgba(237,237,238,.22)) drop-shadow(0 0 16px rgba(237,237,238,.10));
+  transition:filter .35s ease}
+
+[data-jdav]:hover svg{filter:drop-shadow(0 0 7px rgba(237,237,238,.34)) drop-shadow(0 0 22px rgba(237,237,238,.16))}
+
+.jdav-eyes{transition:transform .14s cubic-bezier(.3,.8,.4,1)}
+.jdav-eyes path{transition:d .16s cubic-bezier(.3,.8,.4,1)}
+
+/* looking straight at you: a touch slower, so it reads as a deliberate glance */
+[data-jdav].look .jdav-eyes,[data-jdav].look .jdav-eyes path{transition-duration:.24s}
+
+@media(prefers-reduced-motion:reduce){
+  [data-jdav] svg,.jdav-eyes,.jdav-eyes path{transition:none}
+}
