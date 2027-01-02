@@ -146,6 +146,7 @@ h2{font-family:var(--display);font-weight:500;font-size:clamp(19px,2.1vw,25px);l
 .plate{position:relative;min-height:240px;background:#0b0b0c;overflow:hidden;border-left:1px solid var(--line)}
 .shots{position:absolute;left:0;right:0;top:11%;display:flex;justify-content:center;
   align-items:flex-start;gap:4.5%;padding:0 5%}
+.shots.wide img{width:74%}
 .shots img{width:28%;height:auto;display:block;border-radius:4px;
   filter:brightness(.92);transition:filter .25s ease}
 .ex:hover .shots img,.ex:focus-visible .shots img{filter:brightness(1)}
@@ -260,12 +261,14 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
    filename tag keeps the bottom-left corner, and the count steps down with width */
 @media(max-width:860px){
   .plate{min-height:320px}
+  .shots.wide img{width:66%}
   .shots{justify-content:flex-end;top:8%;gap:5%}
   .shots img{width:30%}
   .shots img:nth-child(3){display:none}
 }
 @media(max-width:560px){
   .shots img{width:44%}
+  .shots.wide img{width:82%}
   .shots img:nth-child(2){display:none}
 }
 
@@ -357,8 +360,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     <div class="ex-out"><span>Led the vehicle concept and the design fiction, turning a 24-policy roadmap into five scenarios a non-technical stakeholder could actually react to.</span></div>
     <span class="ex-go m">Open case study <svg viewBox="0 0 13 8"><path d="M0 4h11M8 1l3 3-3 3"/></svg></span>
   </div>
-  <div class="plate"><canvas data-plate="av"></canvas>
-    <span class="plate-tag">adas_view &nbsp;how the vehicle sees</span><span class="plate-xy">[FOV 60°]</span></div>
+  <div class="plate"><div class="shots wide"><img src="img/card/av1.webp" width="900" height="636" loading="lazy" decoding="async" alt="In-vehicle dashboard concept: lane view with current speed, route map with arrival time, vehicle status with drive mode, media and climate controls"></div>
+    <span class="plate-tag">in_vehicle_display.png</span><span class="plate-xy">[37.6, 52.0]</span></div>
 </a></div>
   </section>
 
