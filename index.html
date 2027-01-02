@@ -144,14 +144,14 @@ h2{font-family:var(--display);font-weight:500;font-size:clamp(19px,2.1vw,25px);l
 
 /* dithered plate */
 .plate{position:relative;min-height:240px;background:#0b0b0c;overflow:hidden;border-left:1px solid var(--line)}
-.shots{position:absolute;left:0;right:0;top:11%;display:flex;justify-content:center;
+.shots{z-index:1;position:absolute;left:0;right:0;top:11%;display:flex;justify-content:center;
   align-items:flex-start;gap:4.5%;padding:0 5%}
 .shots.wide img{width:88%}
 .shots img{width:28%;height:auto;display:block;border-radius:4px;
   filter:brightness(.92);transition:filter .25s ease}
 .ex:hover .shots img,.ex:focus-visible .shots img{filter:brightness(1)}
 @media(prefers-reduced-motion:reduce){.shots img{transition:none}}
-.plate canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+.plate canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;z-index:0}
 .plate-tag,.plate-xy{position:absolute;z-index:2;color:#cfcfd4;background:rgba(5,5,6,.82);
   padding:3px 7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;line-height:1}
 .plate-tag{left:10px;bottom:9px}
@@ -336,7 +336,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     <div class="ex-out"><span>Research showed users would not start a test framed as health screening. We reframed the product around calibration, which gave people an immediate reason to finish.</span></div>
     <span class="ex-go m">Open case study <svg viewBox="0 0 13 8"><path d="M0 4h11M8 1l3 3-3 3"/></svg></span>
   </div>
-  <div class="plate"><div class="shots"><img src="img/card/dolby1.webp" width="340" height="709" loading="lazy" decoding="async" alt="Dolby Calibration welcome screen listing hearing check, habit tracking and device calibration"><img src="img/card/dolby2.webp" width="340" height="709" loading="lazy" decoding="async" alt="Instruction screen showing the horizontal slider used to adjust tone level"><img src="img/card/dolby3.webp" width="340" height="709" loading="lazy" decoding="async" alt="Calibration screen with the circular dial for finding the quietest audible tone"></div>
+  <div class="plate"><canvas data-plate="f1"></canvas><div class="shots"><img src="img/card/dolby1.webp" width="340" height="709" loading="lazy" decoding="async" alt="Dolby Calibration welcome screen listing hearing check, habit tracking and device calibration"><img src="img/card/dolby2.webp" width="340" height="709" loading="lazy" decoding="async" alt="Instruction screen showing the horizontal slider used to adjust tone level"><img src="img/card/dolby3.webp" width="340" height="709" loading="lazy" decoding="async" alt="Calibration screen with the circular dial for finding the quietest audible tone"></div>
     <span class="plate-tag">dolby_calibration.png</span><span class="plate-xy">[48.2, 11.9]</span></div>
 </a>
 <a class="ex reg" href="/levelup"><span class="rm a"><svg viewBox="0 0 9 9"><path d="M4.5 0v9M0 4.5h9"/></svg></span><span class="rm b"><svg viewBox="0 0 9 9"><path d="M4.5 0v9M0 4.5h9"/></svg></span><span class="rm c"><svg viewBox="0 0 9 9"><path d="M4.5 0v9M0 4.5h9"/></svg></span><span class="rm d"><svg viewBox="0 0 9 9"><path d="M4.5 0v9M0 4.5h9"/></svg></span>
@@ -348,7 +348,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     <div class="ex-out"><span>Designed and shipped a working demo. Building it myself surfaced constraints a Figma file hides, including how cooperative posting behaves when only one person has uploaded.</span></div>
     <span class="ex-go m">Open case study <svg viewBox="0 0 13 8"><path d="M0 4h11M8 1l3 3-3 3"/></svg></span>
   </div>
-  <div class="plate"><div class="shots"><img src="img/card/lu1.webp" width="340" height="722" loading="lazy" decoding="async" alt="Level Up feed showing a shared mission photo with friends' reactions"><img src="img/card/lu2.webp" width="340" height="722" loading="lazy" decoding="async" alt="Missions screen listing daily, weekly and monthly co-op missions with XP values"><img src="img/card/lu3.webp" width="340" height="715" loading="lazy" decoding="async" alt="Completed mission screen awarding XP to everyone who took part"></div>
+  <div class="plate"><canvas data-plate="f2"></canvas><div class="shots"><img src="img/card/lu1.webp" width="340" height="722" loading="lazy" decoding="async" alt="Level Up feed showing a shared mission photo with friends' reactions"><img src="img/card/lu2.webp" width="340" height="722" loading="lazy" decoding="async" alt="Missions screen listing daily, weekly and monthly co-op missions with XP values"><img src="img/card/lu3.webp" width="340" height="715" loading="lazy" decoding="async" alt="Completed mission screen awarding XP to everyone who took part"></div>
     <span class="plate-tag">level_up_missions.png</span><span class="plate-xy">[21.7, 63.4]</span></div>
 </a>
 <a class="ex reg" href="/av"><span class="rm a"><svg viewBox="0 0 9 9"><path d="M4.5 0v9M0 4.5h9"/></svg></span><span class="rm b"><svg viewBox="0 0 9 9"><path d="M4.5 0v9M0 4.5h9"/></svg></span><span class="rm c"><svg viewBox="0 0 9 9"><path d="M4.5 0v9M0 4.5h9"/></svg></span><span class="rm d"><svg viewBox="0 0 9 9"><path d="M4.5 0v9M0 4.5h9"/></svg></span>
@@ -360,7 +360,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     <div class="ex-out"><span>Led the vehicle concept and the design fiction, turning a 24-policy roadmap into five scenarios a non-technical stakeholder could actually react to.</span></div>
     <span class="ex-go m">Open case study <svg viewBox="0 0 13 8"><path d="M0 4h11M8 1l3 3-3 3"/></svg></span>
   </div>
-  <div class="plate"><div class="shots wide"><img src="img/card/av1.webp" width="1100" height="499" loading="lazy" decoding="async" alt="Orthographic design sheet for the autonomous campus shuttle: front, rear, both sides, top and a three-quarter view, showing the turquoise identity lighting, the pedestrian signal in the grille, the crossing projected onto the road and the boarding ramp"></div>
+  <div class="plate"><canvas data-plate="f3"></canvas><div class="shots wide"><img src="img/card/av1.webp" width="1100" height="499" loading="lazy" decoding="async" alt="Orthographic design sheet for the autonomous campus shuttle: front, rear, both sides, top and a three-quarter view, showing the turquoise identity lighting, the pedestrian signal in the grille, the crossing projected onto the road and the boarding ramp"></div>
     <span class="plate-tag">av2040_exterior.png</span><span class="plate-xy">[37.6, 52.0]</span></div>
 </a></div>
   </section>
@@ -463,6 +463,23 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
   });
 
   var paint = {
+    f1: function(x,w,h,o){
+      o=o||0;
+      x.fillStyle='#050505'; x.fillRect(0,0,w,h);
+      var L=w*0.05, R=w*0.95, T=h*0.08, B=h*0.92;
+      x.strokeStyle='rgba(255,255,255,.24)'; x.lineWidth=Math.max(1,w*0.0022);
+      for(var g=0; g<=5; g++){ var gy=T+(B-T)*g/5;
+        x.beginPath(); x.moveTo(L,gy); x.lineTo(R,gy); x.stroke(); }
+      for(var v=0; v<=8; v++){ var gx=L+(R-L)*v/8;
+        x.beginPath(); x.moveTo(gx,T); x.lineTo(gx,B); x.stroke(); }
+      /* confined wash, not a dimmed one: it opens from the centre on hover */
+      var cx=w*0.5, cy=h*0.52, rad=Math.max(w,h)*(0.26+0.30*o);
+      var gr=x.createRadialGradient(cx,cy,0,cx,cy,rad);
+      gr.addColorStop(0,'rgba(255,255,255,.22)');
+      gr.addColorStop(0.60,'rgba(255,255,255,.06)');
+      gr.addColorStop(1,'rgba(255,255,255,0)');
+      x.fillStyle=gr; x.fillRect(0,0,w,h);
+    },
     dolby: function(x,w,h,o){
       o=o||0;
       x.fillStyle='#050505'; x.fillRect(0,0,w,h);
@@ -672,6 +689,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
   var openState = {};        /* per-plate reveal, 0..1 */
 
   /* drawn AFTER the dither so type keeps its edges */
+  paint.f2 = paint.f1; paint.f3 = paint.f1;   /* one backdrop, three independent hover states */
+
   var paintOver = {
     levelup: function(x,w,h,o){
       var ph=h*0.76, pw=ph*0.53, px=(w-pw)/2, py=(h-ph)/2;
@@ -805,7 +824,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
 
   function boot(){
     observePlates();
-    ['dolby','levelup','av'].forEach(wireReveal);
+    ['f1','f2','f3'].forEach(wireReveal);
     sizeField();
     field(0);   /* static: drawn once, no loop, no cursor reactivity */
     document.addEventListener('visibilitychange', function(){
