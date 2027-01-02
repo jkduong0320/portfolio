@@ -239,10 +239,10 @@ figcaption{margin-top:9px;color:var(--dim)}
 .btn{text-decoration:none;padding:12px 20px;border:1px solid var(--line2);color:var(--ink);
   font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .btn:hover{background:var(--panel2)}
-/* the one solid control on the site: the only thing here you can actually play */
-.btn-go{background:var(--ink);color:var(--void);border-color:var(--ink);
-  padding:15px 26px;font-size:11px;letter-spacing:.16em}
-.btn-go:hover{background:#fff;border-color:#fff}
+/* primary, matching index.html. .btn.solid outranks .btn, so source order cannot bite */
+.btn.solid{background:var(--ink);color:var(--void);border-color:var(--ink)}
+.btn.solid:hover{background:#cfcfd2}
+.btn.lg{padding:15px 26px;font-size:11px;letter-spacing:.16em}
 
 .next{border-top:1px solid var(--line);padding:var(--s7) 0 var(--s9);
   display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
@@ -433,7 +433,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px}
       <span class="pg-meta m">Personal &nbsp;&middot;&nbsp; Playable &nbsp;&middot;&nbsp; Dec 2026</span>
     </div>
     <p class="pg-lead">A four-person crew fights through a festival crowd to reach the rails before the headliner goes on. <b>I designed it and directed the build. The code is AI, the enemies are AI, and the four leads are my sketches cleaned up.</b> Classes, moves and statuses come out of actual scene culture rather than fantasy: the Techno Tank opens with Hakken, the House Healer hypes the crowd with Whistle, and the Wizard&rsquo;s ultimate is Drop the Bass.</p>
-    <p class="pg-play"><a class="btn btn-go" href="https://roll4rails.jadenduong.design/" target="_blank" rel="noopener">Play it &rarr;</a></p>
+    <p class="pg-play"><a class="btn solid lg" href="https://roll4rails.jadenduong.design/" target="_blank" rel="noopener">Play it &rarr;</a></p>
 
     <div class="chips rv d1">
       <span class="chip m">Four classes, four genres</span><span class="chip m">Shared dice mana</span>
