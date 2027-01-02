@@ -147,10 +147,10 @@ h2{font-family:var(--display);font-weight:500;font-size:clamp(19px,2.1vw,25px);l
 .shots{z-index:1;position:absolute;left:0;right:0;top:11%;display:flex;justify-content:center;
   align-items:flex-start;gap:4.5%;padding:0 5%}
 /* the cover leaves to the left as the work arrives from the right: one thing on the plate at a time */
-.plate canvas{transition:transform .62s cubic-bezier(.65,.02,.3,1),opacity .5s ease .08s}
+.plate canvas{transition:transform .82s cubic-bezier(.6,.02,.28,1),opacity .62s ease .14s}
 .plate.swapped canvas{transform:translateX(-106%);opacity:0}
 .shots{opacity:0;transform:translateX(106%);
-  transition:transform .62s cubic-bezier(.65,.02,.3,1),opacity .34s ease .12s}
+  transition:transform .82s cubic-bezier(.6,.02,.28,1),opacity .42s ease .2s}
 .shots.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   .shots{opacity:1;transform:none;transition:none}
@@ -732,11 +732,14 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     if (reduce || typeof IntersectionObserver !== 'function'){ show(); return; }
 
     if (canHover){
-      var card = plate.closest('.ex') || plate;
-      card.addEventListener('pointerenter', show);
-      card.addEventListener('pointerleave', hide);
-      card.addEventListener('focusin', show);
-      card.addEventListener('focusout', hide);
+      var card = plate.closest('.ex') || plate, hold = 0;
+      var HOLD = 620;              /* let the cover finish opening before it leaves */
+      function arm(){ clearTimeout(hold); hold = setTimeout(show, HOLD); }
+      function disarm(){ clearTimeout(hold); hide(); }
+      card.addEventListener('pointerenter', arm);
+      card.addEventListener('pointerleave', disarm);
+      card.addEventListener('focusin', arm);
+      card.addEventListener('focusout', disarm);
       return;
     }
 
