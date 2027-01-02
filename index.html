@@ -146,10 +146,17 @@ h2{font-family:var(--display);font-weight:500;font-size:clamp(19px,2.1vw,25px);l
 .plate{position:relative;min-height:240px;background:#0b0b0c;overflow:hidden;border-left:1px solid var(--line)}
 .shots{z-index:1;position:absolute;left:0;right:0;top:11%;display:flex;justify-content:center;
   align-items:flex-start;gap:4.5%;padding:0 5%}
-.shots{opacity:0;transform:translateY(16px);
-  transition:opacity .52s ease,transform .52s cubic-bezier(.2,.75,.2,1)}
+/* the cover leaves to the left as the work arrives from the right: one thing on the plate at a time */
+.plate canvas{transition:transform .62s cubic-bezier(.65,.02,.3,1),opacity .5s ease .08s}
+.plate.swapped canvas{transform:translateX(-106%);opacity:0}
+.shots{opacity:0;transform:translateX(106%);
+  transition:transform .62s cubic-bezier(.65,.02,.3,1),opacity .34s ease .12s}
 .shots.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.shots{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){
+  .shots{opacity:1;transform:none;transition:none}
+  .plate canvas{transition:none}
+  .plate.swapped canvas{opacity:0;transform:none}
+}
 .shots.wide img{width:88%}
 .shots img{width:28%;height:auto;display:block;border-radius:4px;
   filter:brightness(.92);transition:filter .25s ease}
@@ -714,7 +721,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
     if (!cv) return;
     var plate = cv.parentNode, shots = plate.querySelector('.shots');
     if (!shots) return;
-    if (reduce || typeof IntersectionObserver !== 'function'){ shots.classList.add('in'); return; }
+    if (reduce || typeof IntersectionObserver !== 'function'){
+      plate.classList.add('swapped'); shots.classList.add('in'); return; }
     var fired = false;
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
@@ -726,8 +734,9 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
           var p = Math.min(1, (ts - t0) / DUR);
           openState[key] = 1 - Math.pow(1 - p, 3);      /* ease out */
           drawPlate(cv);
-          if (p < 1) requestAnimationFrame(step);
-          else shots.classList.add('in');
+          if (p < 1) { requestAnimationFrame(step); return; }
+          plate.classList.add('swapped');               /* cover exits left */
+          shots.classList.add('in');                    /* work enters right */
         });
       });
     }, { threshold: 0.3 });
