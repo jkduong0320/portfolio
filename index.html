@@ -715,14 +715,31 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
 
   /* hover reveal: the capsule opens */
 
-  /* the cover plays first, then the work slides in over it and stays */
+  /* the cover is the resting state. On a pointer device it exits left on hover and the
+     work enters right, then it comes back when the pointer leaves. Touch devices cannot
+     hover and tapping navigates, so there the work arrives once and stays. */
+  var canHover = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
   function wireEntrance(key){
     var cv = document.querySelector('canvas[data-plate="' + key + '"]');
     if (!cv) return;
     var plate = cv.parentNode, shots = plate.querySelector('.shots');
     if (!shots) return;
-    if (reduce || typeof IntersectionObserver !== 'function'){
-      plate.classList.add('swapped'); shots.classList.add('in'); return; }
+
+    function show(){ plate.classList.add('swapped'); shots.classList.add('in'); }
+    function hide(){ plate.classList.remove('swapped'); shots.classList.remove('in'); }
+
+    if (reduce || typeof IntersectionObserver !== 'function'){ show(); return; }
+
+    if (canHover){
+      var card = plate.closest('.ex') || plate;
+      card.addEventListener('pointerenter', show);
+      card.addEventListener('pointerleave', hide);
+      card.addEventListener('focusin', show);
+      card.addEventListener('focusout', hide);
+      return;
+    }
+
     var fired = false;
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
@@ -732,11 +749,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;position:relative;z-
         requestAnimationFrame(function step(ts){
           if (!t0) t0 = ts;
           var p = Math.min(1, (ts - t0) / DUR);
-          openState[key] = 1 - Math.pow(1 - p, 3);      /* ease out */
+          openState[key] = 1 - Math.pow(1 - p, 3);
           drawPlate(cv);
           if (p < 1) { requestAnimationFrame(step); return; }
-          plate.classList.add('swapped');               /* cover exits left */
-          shots.classList.add('in');                    /* work enters right */
+          show();
         });
       });
     }, { threshold: 0.3 });
